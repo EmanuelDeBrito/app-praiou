@@ -70,6 +70,11 @@ const theme = createTheme({
       fontFamily: "SpaceGroteskBold",
       letterSpacing: 1,
     },
+    bold20: {
+      fontSize: 20,
+      fontFamily: "SpaceGroteskBold",
+      letterSpacing: 1,
+    },
     description: {
       fontSize: 14,
       fontFamily: "SpaceGroteskRegular",
