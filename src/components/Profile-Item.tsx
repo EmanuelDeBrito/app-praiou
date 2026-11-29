@@ -29,7 +29,9 @@ export const ProfileItem = ({
       >
         <Box flexDirection={"row"} alignItems={"center"} gap="s16">
           <Icon name={iconName} color={iconColor} size={iconSize} />
-          <Text variant="text20">{label}</Text>
+          <Text variant="text20" color={iconColor}>
+            {label}
+          </Text>
         </Box>
         <Icon
           name="chevron-forward-outline"

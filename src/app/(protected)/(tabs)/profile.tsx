@@ -1,4 +1,5 @@
-import { Box } from "@/components/Box";
+import { Container } from "@/components/Container";
+import { ProfileOptions } from "@/containers/Profile-Options";
 import { ProfileUserInfo } from "@/containers/Profile-User-Info";
 import { useUser } from "@/hooks/useUser";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -13,13 +14,14 @@ const ProfileScreen = () => {
   }
 
   return (
-    <Box style={{ paddingTop: top }}>
+    <Container style={{ paddingTop: top, paddingHorizontal: 0 }} scrollable>
       <ProfileUserInfo
         userAvatar={user.avatar}
         userName={user.name}
         userEmail={user.email}
       />
-    </Box>
+      <ProfileOptions />
+    </Container>
   );
 };
 
