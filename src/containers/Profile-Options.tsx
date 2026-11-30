@@ -1,22 +1,50 @@
 import { Box } from "@/components/Box";
 import { ProfileItem } from "@/components/Profile-Item";
+import { UserType } from "@/types/user";
+import { router } from "expo-router";
 
-export const ProfileOptions = () => {
+type Props = {
+  user: UserType;
+};
+
+export const ProfileOptions = ({ user }: Props) => {
   return (
     <Box paddingHorizontal="s16" marginVertical="s34" gap="s16">
-      <ProfileItem label="Editar Perfil" iconName="create-outline" divider />
+      <ProfileItem
+        label="Editar Perfil"
+        iconName="create-outline"
+        divider
+        onPress={() => {}}
+      />
       <ProfileItem
         label="Alterar Senha"
         iconName="lock-closed-outline"
         divider
+        onPress={() => {}}
       />
-      <ProfileItem label="Amigos" iconName="people-outline" divider />
-      <ProfileItem label="Postagens" iconName="image-outline" divider />
-      <ProfileItem label="Cronômetro" iconName="time-outline" divider />
+      <ProfileItem
+        label="Amigos"
+        iconName="people-outline"
+        divider
+        onPress={() => {}}
+      />
+      <ProfileItem
+        label="Postagens"
+        iconName="image-outline"
+        divider
+        onPress={() => router.navigate(`/(protected)/gallery/${user.id}`)}
+      />
+      <ProfileItem
+        label="Cronômetro"
+        iconName="time-outline"
+        divider
+        onPress={() => {}}
+      />
       <ProfileItem
         label="Logout"
         iconName="log-out-outline"
         iconColor="error"
+        onPress={() => {}}
       />
     </Box>
   );

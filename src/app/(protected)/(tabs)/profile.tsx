@@ -23,7 +23,7 @@ const ProfileScreen = () => {
         userName={user.name}
         userEmail={user.email}
       />
-      <ProfileOptions />
+      <ProfileOptions user={user} />
       <ProfileGallery label="Postagens" posts={posts} />
     </Container>
   );

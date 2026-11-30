@@ -1,3 +1,4 @@
+import { Box } from "@/components/Box";
 import { Container } from "@/components/Container";
 import { IconButton } from "@/components/Icon-Button";
 import { useAppTheme } from "@/theme/useAppTheme";
@@ -10,7 +11,9 @@ const GalleryScreen = () => {
 
   return (
     <Container style={{ paddingVertical: spacing.s20 + top }}>
-      <IconButton iconName="arrow-back-circle-outline" onPress={router.back} />
+      <Box alignItems={"flex-start"}>
+        <IconButton iconName="arrow-back-outline" onPress={router.back} />
+      </Box>
     </Container>
   );
 };

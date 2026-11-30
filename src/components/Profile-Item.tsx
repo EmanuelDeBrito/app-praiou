@@ -1,4 +1,5 @@
 import { ThemeColors } from "@/theme/theme";
+import { Pressable } from "react-native";
 import { Box } from "./Box";
 import { Divider } from "./Divider";
 import { Icon, IoniconsName } from "./Icon";
@@ -10,6 +11,7 @@ type Props = {
   iconColor?: ThemeColors;
   iconSize?: number;
   divider?: boolean;
+  onPress: () => void;
 };
 
 export const ProfileItem = ({
@@ -18,28 +20,31 @@ export const ProfileItem = ({
   iconColor,
   iconSize = 32,
   divider,
+  onPress,
 }: Props) => {
   return (
-    <Box gap="s16">
-      <Box
-        flexDirection={"row"}
-        justifyContent={"space-between"}
-        alignItems={"center"}
-        width={"100%"}
-      >
-        <Box flexDirection={"row"} alignItems={"center"} gap="s16">
-          <Icon name={iconName} color={iconColor} size={iconSize} />
-          <Text variant="text20" color={iconColor}>
-            {label}
-          </Text>
+    <Pressable onPress={onPress}>
+      <Box gap="s16">
+        <Box
+          flexDirection={"row"}
+          justifyContent={"space-between"}
+          alignItems={"center"}
+          width={"100%"}
+        >
+          <Box flexDirection={"row"} alignItems={"center"} gap="s16">
+            <Icon name={iconName} color={iconColor} size={iconSize} />
+            <Text variant="text20" color={iconColor}>
+              {label}
+            </Text>
+          </Box>
+          <Icon
+            name="chevron-forward-outline"
+            color={iconColor}
+            size={iconSize}
+          />
         </Box>
-        <Icon
-          name="chevron-forward-outline"
-          color={iconColor}
-          size={iconSize}
-        />
+        {divider && <Divider marginVertical="s0" />}
       </Box>
-      {divider && <Divider marginVertical="s0" />}
-    </Box>
+    </Pressable>
   );
 };
