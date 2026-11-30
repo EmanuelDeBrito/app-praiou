@@ -13,7 +13,7 @@ export const posts: PostType[] = [
   },
   {
     id: 2,
-    userId: 1,
+    userId: 2,
     image: require("./images/post/orla.jpg"),
     description:
       "Lorem ipsum dolor sit amet consectetur. Faucibus lectus parturient ante sapien scelerisque nisi. Tempor pellentesque eu commodo amet aliquam bibendum viverra. Scelerisque orci a tristique lectus urna neque lorem.",
@@ -33,7 +33,7 @@ export const posts: PostType[] = [
   },
   {
     id: 4,
-    userId: 1,
+    userId: 2,
     image: require("./images/post/cama-anchieta.jpg"),
     description:
       "Lorem ipsum dolor sit amet consectetur. Scelerisque orci a tristique lectus urna neque lorem.",
@@ -43,7 +43,7 @@ export const posts: PostType[] = [
   },
   {
     id: 5,
-    userId: 2,
+    userId: 1,
     image: require("./images/post/por-do-sol.jpg"),
     description: "Lorem ipsum dolor sit amet consectetur.",
     city: "Itanhaém",

@@ -19,7 +19,11 @@ export const Tabs = ({
   const tabs = [firstTabLabel, secondTabLabel];
 
   return (
-    <Box flexDirection={"row"} alignItems={"center"}>
+    <Box
+      flexDirection={"row"}
+      alignItems={"center"}
+      backgroundColor="background"
+    >
       {tabs.map((label, key) => {
         const tabIsSelected = tabSelected === label;
 

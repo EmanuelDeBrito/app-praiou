@@ -49,7 +49,7 @@ const FeedScreen = () => {
           keyExtractor={(item) => item.id.toString()}
           showsVerticalScrollIndicator={false}
           contentContainerStyle={{
-            gap: spacing.s20,
+            gap: spacing.s28,
             paddingBottom: bottom,
           }}
           ListEmptyComponent={

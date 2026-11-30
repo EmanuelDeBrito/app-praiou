@@ -10,11 +10,15 @@ type Props = {
 };
 
 export const FeedHeader = ({ label, image, onPress }: Props) => {
-  const { spacing, borderRadii } = useAppTheme();
+  const { colors, spacing, borderRadii } = useAppTheme();
 
   return (
     <Pressable
-      style={{ gap: spacing.s16, paddingVertical: spacing.s20 }}
+      style={{
+        gap: spacing.s16,
+        paddingVertical: spacing.s20,
+        backgroundColor: colors.background,
+      }}
       onPress={onPress}
     >
       <Box
