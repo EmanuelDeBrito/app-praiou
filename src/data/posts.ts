@@ -1,4 +1,6 @@
-export const Posts = [
+import { PostType } from "@/types/post";
+
+export const Posts: PostType[] = [
   {
     userId: 1,
     image: require("./images/post/pescadores.jpg"),
