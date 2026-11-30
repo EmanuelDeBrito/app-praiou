@@ -9,7 +9,8 @@ import { useMyEvents } from "@/hooks/useMyEvents";
 import { useMyInscriptions } from "@/hooks/useMyInscriptions";
 import { useAppTheme } from "@/theme/useAppTheme";
 import { EventPreview } from "@/types/event";
-import { useState } from "react";
+import { useScrollToTop } from "expo-router";
+import { useRef, useState } from "react";
 import { ListRenderItemInfo } from "react-native";
 import Animated, { FadingTransition } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -31,6 +32,9 @@ const EventsScreen = () => {
     userId: 1,
     eventName: debouncedEvent,
   });
+
+  const flatListRef = useRef(null);
+  useScrollToTop(flatListRef);
 
   const renderItem = ({ item }: ListRenderItemInfo<EventPreview>) => {
     return (
@@ -54,6 +58,7 @@ const EventsScreen = () => {
       />
       <Container>
         <Animated.FlatList
+          ref={flatListRef}
           itemLayoutAnimation={FadingTransition.duration(400)}
           data={
             tabSelected === "Meus Eventos" ? myEventsList : myInscriptionsList

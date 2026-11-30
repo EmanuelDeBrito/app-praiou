@@ -7,6 +7,8 @@ import { posts } from "@/data/posts";
 import { useUser } from "@/hooks/useUser";
 import { useAppTheme } from "@/theme/useAppTheme";
 import { PostType } from "@/types/post";
+import { useScrollToTop } from "expo-router";
+import { useRef } from "react";
 import { ListRenderItemInfo } from "react-native";
 import Animated, { FadingTransition } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -20,6 +22,9 @@ const FeedScreen = () => {
   if (!user) {
     return null;
   }
+
+  const flatListRef = useRef(null);
+  useScrollToTop(flatListRef);
 
   const renderItem = ({ item }: ListRenderItemInfo<PostType>) => {
     return (
@@ -43,6 +48,7 @@ const FeedScreen = () => {
       />
       <Container>
         <Animated.FlatList
+          ref={flatListRef}
           itemLayoutAnimation={FadingTransition.duration(400)}
           data={posts}
           renderItem={renderItem}
