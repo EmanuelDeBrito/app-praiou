@@ -115,6 +115,9 @@ const theme = createTheme({
     text12: {
       fontSize: 12,
     },
+    text10: {
+      fontSize: 10,
+    },
   },
   borderRadii: {
     b5: 5,

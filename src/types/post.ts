@@ -3,4 +3,7 @@ export type PostType = {
   userId: number;
   image: number;
   description: string;
+  city: string;
+  beach: string;
+  time: string;
 };

@@ -1,15 +1,38 @@
 import { Box } from "@/components/Box";
+import { Container } from "@/components/Container";
 import { FeedHeader } from "@/components/Feed-Header";
+import { NotFound } from "@/components/Not-Found";
+import { PostItem } from "@/components/Post-Item";
+import { posts } from "@/data/posts";
 import { useUser } from "@/hooks/useUser";
+import { useAppTheme } from "@/theme/useAppTheme";
+import { PostType } from "@/types/post";
+import { ListRenderItemInfo } from "react-native";
+import Animated, { FadingTransition } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 const FeedScreen = () => {
-  const { top } = useSafeAreaInsets();
+  const { top, bottom } = useSafeAreaInsets();
+  const { spacing } = useAppTheme();
+
   const { user } = useUser(1);
 
   if (!user) {
     return null;
   }
+
+  const renderItem = ({ item }: ListRenderItemInfo<PostType>) => {
+    return (
+      <PostItem
+        userId={item.userId}
+        city={item.city}
+        beach={item.beach}
+        time={item.time}
+        description={item.description}
+        image={item.image}
+      />
+    );
+  };
 
   return (
     <Box flex={1} style={{ paddingTop: top }}>
@@ -18,6 +41,22 @@ const FeedScreen = () => {
         image={user.avatar}
         onPress={() => {}}
       />
+      <Container>
+        <Animated.FlatList
+          itemLayoutAnimation={FadingTransition.duration(400)}
+          data={posts}
+          renderItem={renderItem}
+          keyExtractor={(item) => item.id.toString()}
+          showsVerticalScrollIndicator={false}
+          contentContainerStyle={{
+            gap: spacing.s20,
+            paddingBottom: bottom,
+          }}
+          ListEmptyComponent={
+            <NotFound label="Nenhuma postagem encontrada..." />
+          }
+        />
+      </Container>
     </Box>
   );
 };
