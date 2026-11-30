@@ -7,13 +7,15 @@ type Props = {
   iconName: IoniconsName;
   iconColor?: ThemeColors;
   iconSize?: number;
+  background?: ThemeColors;
   onPress: () => void;
 };
 
 export const IconButton = ({
   iconName,
-  iconColor = "text",
+  iconColor = "background",
   iconSize = 24,
+  background = "text",
   onPress,
 }: Props) => {
   return (
@@ -22,7 +24,7 @@ export const IconButton = ({
         justifyContent={"center"}
         alignItems={"center"}
         padding="s6"
-        backgroundColor="background"
+        backgroundColor={background}
         borderRadius="rounded"
       >
         <Icon name={iconName} color={iconColor} size={iconSize} />

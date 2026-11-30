@@ -48,8 +48,18 @@ export const EventDetailsHeader = ({
         paddingTop="s20"
         paddingHorizontal="s16"
       >
-        <IconButton iconName="arrow-back-outline" onPress={router.back} />
-        <IconButton iconName="share-outline" onPress={handleShare} />
+        <IconButton
+          iconName="arrow-back-outline"
+          iconColor="text"
+          background="background"
+          onPress={router.back}
+        />
+        <IconButton
+          iconName="share-outline"
+          iconColor="text"
+          background="background"
+          onPress={handleShare}
+        />
       </Box>
     </ImageBackground>
   );
