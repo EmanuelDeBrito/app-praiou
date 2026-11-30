@@ -4,6 +4,7 @@ import { Text } from "@/components/Text";
 import { useAppTheme } from "@/theme/useAppTheme";
 import { PostType } from "@/types/post";
 import { ScrollView } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 type Props = {
   label: string;
@@ -11,6 +12,7 @@ type Props = {
 };
 
 export const ProfileGallery = ({ label, posts }: Props) => {
+  const { bottom } = useSafeAreaInsets();
   const { spacing } = useAppTheme();
 
   return (
@@ -22,6 +24,7 @@ export const ProfileGallery = ({ label, posts }: Props) => {
         contentContainerStyle={{
           gap: spacing.s10,
           paddingHorizontal: spacing.s16,
+          marginBottom: bottom,
         }}
         showsHorizontalScrollIndicator={false}
         horizontal

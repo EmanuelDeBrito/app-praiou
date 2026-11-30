@@ -100,6 +100,10 @@ const theme = createTheme({
       fontSize: 20,
       letterSpacing: 1,
     },
+    text18: {
+      fontSize: 18,
+      letterSpacing: 1,
+    },
     text16: {
       fontSize: 16,
       fontFamily: "SpaceGroteskRegular",
