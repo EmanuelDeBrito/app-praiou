@@ -2,6 +2,7 @@ import { Container } from "@/components/Container";
 import { ProfileGallery } from "@/containers/Profile-Gallery";
 import { ProfileOptions } from "@/containers/Profile-Options";
 import { ProfileUserInfo } from "@/containers/Profile-User-Info";
+import { usePosts } from "@/hooks/usePosts";
 import { useUser } from "@/hooks/useUser";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -9,6 +10,7 @@ const ProfileScreen = () => {
   const { top } = useSafeAreaInsets();
 
   const { user } = useUser(1);
+  const { posts } = usePosts(1);
 
   if (!user) {
     return null;
@@ -22,7 +24,7 @@ const ProfileScreen = () => {
         userEmail={user.email}
       />
       <ProfileOptions />
-      <ProfileGallery label="Posts" />
+      <ProfileGallery label="Postagens" posts={posts} />
     </Container>
   );
 };

@@ -5,5 +5,5 @@ export const usePosts = (userId: number) => {
 
   postsList = postsList.filter((post) => post.userId === userId);
 
-  return postsList;
+  return { posts: postsList };
 };

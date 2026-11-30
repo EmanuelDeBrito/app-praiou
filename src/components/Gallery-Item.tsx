@@ -12,8 +12,8 @@ export const GalleryItem = ({ image }: Props) => {
     <Image
       source={image}
       style={{
-        width: 100,
-        height: 100,
+        width: 120,
+        height: 120,
         borderRadius: borderRadii.b5,
       }}
       resizeMode="cover"

@@ -17,7 +17,7 @@ export const Container = ({
       backgroundColor="background"
       {...boxProps}
     >
-      <Container>{children}</Container>
+      <Container showsVerticalScrollIndicator={false}>{children}</Container>
     </Box>
   );
 };
