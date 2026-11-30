@@ -15,6 +15,7 @@ const ProtectedLayout = () => {
       <Stack.Screen name="beach/[id]" />
       <Stack.Screen name="events/[id]" />
       <Stack.Screen name="event-details/[id]" />
+      <Stack.Screen name="gallery/[id]" />
     </Stack>
   );
 };
