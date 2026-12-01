@@ -1,5 +1,5 @@
 import { BeachType } from "./beach";
 
 export interface IBeachRepository {
-  getAllBeaches(): Promise<BeachType[]>;
+  getAllBeaches(cityId: string): Promise<BeachType[]>;
 }

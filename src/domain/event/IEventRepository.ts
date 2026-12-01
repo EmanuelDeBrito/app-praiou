@@ -1,5 +1,5 @@
 import { EventPreview } from "./event";
 
 export interface IEventRepository {
-  getAllEvents(): Promise<EventPreview[]>;
+  getAllEvents(beachId: string): Promise<EventPreview[]>;
 }
