@@ -1,11 +1,10 @@
 import { cities } from "@/data/cities";
 import { CityType } from "@/domain/city/city";
+import { useRepositoryContext } from "@/infra/repositories/Repository-Provider";
 import { useEffect, useState } from "react";
-import { ICityRepository } from "../ICityRepository";
 
 type Props = {
   cityName?: string;
-  repository: ICityRepository;
 };
 
 type UseCitiesReturn = {
@@ -14,7 +13,9 @@ type UseCitiesReturn = {
   error: unknown;
 };
 
-export const useCities = ({ cityName, repository }: Props): UseCitiesReturn => {
+export const useCities = ({ cityName }: Props): UseCitiesReturn => {
+  const { city } = useRepositoryContext();
+
   const [cities, setCities] = useState<CityType[]>();
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<unknown>(null);
@@ -22,7 +23,7 @@ export const useCities = ({ cityName, repository }: Props): UseCitiesReturn => {
   const fetchData = async () => {
     try {
       setLoading(true);
-      const cities = await repository.getAllCities();
+      const cities = await city.getAllCities();
       setCities(cities);
     } catch (error) {
       setError(error);

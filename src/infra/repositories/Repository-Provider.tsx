@@ -5,7 +5,7 @@ const RepositoryContext = createContext<Repositories>({} as Repositories);
 
 export const RepositoryProvider = RepositoryContext.Provider;
 
-export const useRepository = (): Repositories => {
+export const useRepositoryContext = (): Repositories => {
   const context = useContext(RepositoryContext);
 
   if (!context) {

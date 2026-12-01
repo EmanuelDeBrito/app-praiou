@@ -1,12 +1,11 @@
 import { beaches } from "@/data/beaches";
 import { BeachType } from "@/domain/beach/beach";
+import { useRepositoryContext } from "@/infra/repositories/Repository-Provider";
 import { useEffect, useState } from "react";
-import { IBeachRepository } from "../IBeachRepository";
 
 type Props = {
   cityId: string;
   beachName?: string;
-  repository: IBeachRepository;
 };
 
 type UseBeachesReturn = {
@@ -15,11 +14,9 @@ type UseBeachesReturn = {
   error: unknown;
 };
 
-export const useBeaches = ({
-  cityId,
-  beachName,
-  repository,
-}: Props): UseBeachesReturn => {
+export const useBeaches = ({ cityId, beachName }: Props): UseBeachesReturn => {
+  const { beach } = useRepositoryContext();
+
   const [beaches, setBeaches] = useState<BeachType[]>();
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<unknown>(null);
@@ -27,7 +24,7 @@ export const useBeaches = ({
   const fetchData = async () => {
     try {
       setLoading(true);
-      const beaches = await repository.getAllBeaches(cityId);
+      const beaches = await beach.getAllBeaches(cityId);
       setBeaches(beaches);
     } catch (error) {
       setError(error);

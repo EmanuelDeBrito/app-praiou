@@ -1,3 +1,5 @@
+import { inMemoryRepository } from "@/infra/repositories/inMemory";
+import { RepositoryProvider } from "@/infra/repositories/Repository-Provider";
 import theme from "@/theme/theme";
 import { ThemeProvider } from "@shopify/restyle";
 import { useFonts } from "expo-font";
@@ -25,13 +27,15 @@ const RootLayout = () => {
   }
 
   return (
-    <ThemeProvider theme={theme}>
-      <Stack>
-        <Stack.Screen name="(protected)" options={{ headerShown: false }} />
-        <Stack.Screen name="sign-in" />
-      </Stack>
-      <StatusBar barStyle="dark-content" />
-    </ThemeProvider>
+    <RepositoryProvider value={inMemoryRepository}>
+      <ThemeProvider theme={theme}>
+        <Stack>
+          <Stack.Screen name="(protected)" options={{ headerShown: false }} />
+          <Stack.Screen name="sign-in" />
+        </Stack>
+        <StatusBar barStyle="dark-content" />
+      </ThemeProvider>
+    </RepositoryProvider>
   );
 };
 

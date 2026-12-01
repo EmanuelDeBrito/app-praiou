@@ -1,12 +1,11 @@
 import { events } from "@/data/events";
 import { EventPreview } from "@/domain/event/event";
+import { useRepositoryContext } from "@/infra/repositories/Repository-Provider";
 import { useEffect, useState } from "react";
-import { IEventRepository } from "../IEventRepository";
 
 type Props = {
   beachId: string;
   eventName?: string;
-  repository: IEventRepository;
 };
 
 type UseEventReturn = {
@@ -15,11 +14,9 @@ type UseEventReturn = {
   error: unknown;
 };
 
-export const useEvents = ({
-  beachId,
-  eventName,
-  repository,
-}: Props): UseEventReturn => {
+export const useEvents = ({ beachId, eventName }: Props): UseEventReturn => {
+  const { event } = useRepositoryContext();
+
   const [events, setEvents] = useState<EventPreview[]>();
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<unknown>(null);
@@ -27,7 +24,7 @@ export const useEvents = ({
   const fetchData = async () => {
     try {
       setLoading(true);
-      const events = await repository.getAllEvents(beachId);
+      const events = await event.getAllEvents(beachId);
       setEvents(events);
     } catch (error) {
       setError(error);
