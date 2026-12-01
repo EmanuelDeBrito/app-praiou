@@ -1,19 +1,56 @@
 import { Box } from "@/components/Box";
 import { Container } from "@/components/Container";
+import { GalleryItem } from "@/components/Gallery-Item";
 import { IconButton } from "@/components/Icon-Button";
+import { NotFound } from "@/components/Not-Found";
+import { usePosts } from "@/hooks/usePosts";
 import { useAppTheme } from "@/theme/useAppTheme";
+import { PostType } from "@/types/post";
 import { router } from "expo-router";
+import { ListRenderItemInfo, useWindowDimensions } from "react-native";
+import Animated, { FadingTransition } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 const GalleryScreen = () => {
   const { spacing } = useAppTheme();
-  const { top } = useSafeAreaInsets();
+  const { top, bottom } = useSafeAreaInsets();
+  const { width } = useWindowDimensions();
+
+  const { posts } = usePosts(1);
+
+  const HORIZONTAL_PADDING = spacing.s16;
+  const GAP = spacing.s16;
+  const itemSize = (width - HORIZONTAL_PADDING * 2 - GAP) / 2;
+
+  const renderItem = ({ item }: ListRenderItemInfo<PostType>) => {
+    return (
+      <GalleryItem image={item.image} width={itemSize} height={itemSize} />
+    );
+  };
 
   return (
     <Container style={{ paddingVertical: spacing.s20 + top }}>
       <Box alignItems={"flex-start"}>
         <IconButton iconName="arrow-back-outline" onPress={router.back} />
       </Box>
+
+      <Animated.FlatList
+        itemLayoutAnimation={FadingTransition.duration(400)}
+        data={posts}
+        renderItem={renderItem}
+        keyExtractor={(item) => item.id.toString()}
+        numColumns={2}
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={{
+          gap: spacing.s20,
+          paddingTop: spacing.s30,
+          paddingBottom: bottom,
+        }}
+        columnWrapperStyle={{
+          gap: spacing.s16,
+        }}
+        ListEmptyComponent={<NotFound label="Nenhuma postagem encontrada" />}
+      />
     </Container>
   );
 };
