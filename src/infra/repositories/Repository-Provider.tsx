@@ -1,0 +1,18 @@
+import { Repositories } from "@/domain/repositories";
+import { createContext, useContext } from "react";
+
+const RepositoryContext = createContext<Repositories>({} as Repositories);
+
+export const RepositoryProvider = RepositoryContext.Provider;
+
+export const useRepository = (): Repositories => {
+  const context = useContext(RepositoryContext);
+
+  if (!context) {
+    throw new Error(
+      "O CONTEXTO precisa estar dentro de um PROVIDER para ser utilizado.",
+    );
+  }
+
+  return context;
+};
