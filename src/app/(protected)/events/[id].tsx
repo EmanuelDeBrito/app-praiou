@@ -5,7 +5,7 @@ import { NotFound } from "@/components/Not-Found";
 import { SearchInput } from "@/components/Search-Input";
 import { Header } from "@/containers/Header";
 import { useDebounce } from "@/hooks/useDebounce";
-import { useEvents } from "@/hooks/useEvents";
+import { useEventsMock } from "@/hooks/useEvents";
 import { useAppTheme } from "@/theme/useAppTheme";
 import { EventPreview } from "@/types/event";
 import { useLocalSearchParams } from "expo-router";
@@ -23,7 +23,7 @@ const EventsScreen = () => {
 
   const debouncedEvent = useDebounce(event);
 
-  const { eventsList } = useEvents({
+  const { eventsList } = useEventsMock({
     beachId: id as string,
     eventName: debouncedEvent,
   });
