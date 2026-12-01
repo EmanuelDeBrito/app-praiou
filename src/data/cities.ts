@@ -16,4 +16,14 @@ export const cities: CityType[] = [
     name: "Itanhaém",
     image: require("./images/cidade/itanhaem.jpg"),
   },
+  {
+    id: "mongagua",
+    name: "Mongaguá",
+    image: require("./images/cidade/mongagua.jpg"),
+  },
+  {
+    id: "peruibe",
+    name: "Peruíbe",
+    image: require("./images/cidade/peruibe.jpg"),
+  },
 ];
