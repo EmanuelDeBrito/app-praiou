@@ -9,7 +9,7 @@ import { Text } from "./Text";
 type Props = {
   id: string | number;
   name: string;
-  image: number;
+  image: number | string;
   href: Href;
   pillList?: string[];
 };
@@ -21,7 +21,7 @@ export const Card = ({ id, name, image, href, pillList }: Props) => {
     <Link href={href} asChild>
       <Pressable>
         <ImageBackground
-          source={image}
+          source={typeof image === "number" ? image : { uri: image }}
           style={{ width: "100%", height: 220 }}
           imageStyle={{ borderRadius: borderRadii.b10 }}
         >
