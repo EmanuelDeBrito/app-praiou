@@ -1,6 +1,9 @@
 import { BeachType } from "@/domain/beach/beach";
+import { IBeachRepository } from "@/domain/beach/IBeachRepository";
 import { CityType } from "@/domain/city/city";
+import { ICityRepository } from "@/domain/city/ICityRepository";
 import { EventPreview, EventType } from "@/domain/event/event";
+import { IEventRepository } from "@/domain/event/IEventRepository";
 import { serviceAdapter } from "./serviceAdapter";
 
 const apiURL = process.env.EXPO_PUBLIC_API_URL;
@@ -44,4 +47,14 @@ const getAllEvents = async (beachId: string): Promise<EventPreview[]> => {
   }
 };
 
-export const api = { getAllCities, getAllBeaches, getAllEvents };
+export const apiCityRepository: ICityRepository = {
+  getAllCities,
+};
+
+export const apiBeachRepository: IBeachRepository = {
+  getAllBeaches,
+};
+
+export const apiEventRepository: IEventRepository = {
+  getAllEvents,
+};

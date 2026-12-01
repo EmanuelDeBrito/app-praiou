@@ -5,7 +5,7 @@ import { NotFound } from "@/components/Not-Found";
 import { SearchInput } from "@/components/Search-Input";
 import { Header } from "@/containers/Header";
 import { BeachType } from "@/domain/beach/beach";
-import { useBeachesMock } from "@/hooks/useBeaches";
+import { useBeachesMock } from "@/domain/beach/operations/useBeaches";
 import { useDebounce } from "@/hooks/useDebounce";
 import { useAppTheme } from "@/theme/useAppTheme";
 import { useLocalSearchParams } from "expo-router";

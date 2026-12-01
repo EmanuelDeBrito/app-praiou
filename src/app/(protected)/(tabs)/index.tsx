@@ -5,7 +5,7 @@ import { NotFound } from "@/components/Not-Found";
 import { SearchInput } from "@/components/Search-Input";
 import { Header } from "@/containers/Header";
 import { CityType } from "@/domain/city/city";
-import { useCitiesMock } from "@/hooks/useCities";
+import { useCitiesMock } from "@/domain/city/operations/useCities";
 import { useDebounce } from "@/hooks/useDebounce";
 import { useAppTheme } from "@/theme/useAppTheme";
 import { useScrollToTop } from "expo-router";
