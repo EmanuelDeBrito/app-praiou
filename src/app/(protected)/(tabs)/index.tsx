@@ -4,7 +4,7 @@ import { Container } from "@/components/Container";
 import { NotFound } from "@/components/Not-Found";
 import { SearchInput } from "@/components/Search-Input";
 import { Header } from "@/containers/Header";
-import { useCities } from "@/hooks/useCities";
+import { useCitiesMock } from "@/hooks/useCities";
 import { useDebounce } from "@/hooks/useDebounce";
 import { useAppTheme } from "@/theme/useAppTheme";
 import { CityType } from "@/types/city";
@@ -21,7 +21,7 @@ const HomeScreen = () => {
 
   const debouncedCity = useDebounce(city);
 
-  const { citiesList } = useCities({ cityName: debouncedCity });
+  const { citiesList } = useCitiesMock({ cityName: debouncedCity });
 
   const flatListRef = useRef(null);
   useScrollToTop(flatListRef);

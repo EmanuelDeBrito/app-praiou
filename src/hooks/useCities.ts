@@ -1,10 +1,55 @@
+import { api } from "@/api/service";
 import { cities } from "@/data/cities";
+import { CityType } from "@/types/city";
+import { useEffect, useState } from "react";
 
 type Props = {
   cityName?: string;
 };
 
-export const useCities = ({ cityName }: Props) => {
+type UseCitiesReturn = {
+  cities?: CityType[];
+  isLoading: boolean;
+  error: unknown;
+};
+
+export const useCities = ({ cityName }: Props): UseCitiesReturn => {
+  const [cities, setCities] = useState<CityType[]>();
+  const [loading, setLoading] = useState<boolean>(true);
+  const [error, setError] = useState<unknown>(null);
+
+  const fetchData = async () => {
+    try {
+      setLoading(true);
+      const cities = await api.getAllCities();
+      setCities(cities);
+    } catch (error) {
+      setError(error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchData();
+  }, []);
+
+  if (cityName) {
+    let filteredCitiesList = cities?.filter((city) => {
+      return city.name.toLowerCase().includes(cityName.toLowerCase());
+    });
+
+    setCities(filteredCitiesList);
+  }
+
+  return {
+    cities: cities,
+    error: error,
+    isLoading: loading,
+  };
+};
+
+export const useCitiesMock = ({ cityName }: Props) => {
   let citiesList = [...cities];
 
   if (cityName) {
