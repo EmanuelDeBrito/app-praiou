@@ -1,6 +1,6 @@
 import { api } from "@/api/service";
 import { events } from "@/data/events";
-import { EventType } from "@/types/event";
+import { EventPreview } from "@/types/event";
 import { useEffect, useState } from "react";
 
 type Props = {
@@ -9,13 +9,13 @@ type Props = {
 };
 
 type UseEventReturn = {
-  events?: EventType[];
+  events?: EventPreview[];
   isLoading: boolean;
   error: unknown;
 };
 
 export const useEvents = ({ beachId, eventName }: Props): UseEventReturn => {
-  const [events, setEvents] = useState<EventType[]>();
+  const [events, setEvents] = useState<EventPreview[]>();
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<unknown>(null);
 
