@@ -1,5 +1,5 @@
 import { CityType } from "./city";
 
 export interface ICityRepository {
-  getAllCities(): Promise<CityType[]>;
+  getAllCities(cityName?: string): Promise<CityType[]>;
 }
