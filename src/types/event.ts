@@ -1,7 +1,7 @@
 export type EventType = {
   id: number;
   name: string;
-  image: number;
+  image: number | string;
   description: string;
   creator: string;
   cityName: string;

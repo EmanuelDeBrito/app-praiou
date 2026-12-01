@@ -1,9 +1,9 @@
 import { BeachType } from "@/types/beach";
 import { CityType } from "@/types/city";
-import { EventType } from "@/types/event";
+import { EventPreview, EventType } from "@/types/event";
+import { serviceAdapter } from "./serviceAdapter";
 
 const apiURL = process.env.EXPO_PUBLIC_API_URL;
-const storageURL = process.env.EXPO_PUBLIC_API_STORAGE_URL;
 
 const getAllCities = async (): Promise<CityType[]> => {
   try {
@@ -12,11 +12,7 @@ const getAllCities = async (): Promise<CityType[]> => {
 
     console.log(response);
 
-    return response.map((city) => ({
-      id: city.id,
-      name: city.name,
-      image: `${storageURL}/${city.image}`,
-    }));
+    return response.map(serviceAdapter.toCity);
   } catch (error) {
     throw error;
   }
@@ -29,44 +25,20 @@ const getAllBeaches = async (cityId: string): Promise<BeachType[]> => {
 
     console.log(response);
 
-    return response.map((beach) => ({
-      id: beach.id,
-      name: beach.name,
-      image: `${storageURL}/${beach.image}`,
-      latitude: beach.latitude,
-      longitude: beach.longitude,
-      cidade: beach.cidade,
-    }));
+    return response.map(serviceAdapter.toBeach);
   } catch (error) {
     throw error;
   }
 };
 
-const getAllEvents = async (beachId: string): Promise<EventType[]> => {
+const getAllEvents = async (beachId: string): Promise<EventPreview[]> => {
   try {
     const request = await fetch(`${apiURL}/eventos`);
     const response: EventType[] = await request.json();
 
     console.log(response);
 
-    return response.map((event) => ({
-      id: event.id,
-      name: event.name,
-      image: event.image,
-      description: event.description,
-      creator: event.creator,
-      cityName: event.cityName,
-      beachName: event.beachName,
-      date: event.date,
-      hour: event.hour,
-      peopleQuantity: event.peopleQuantity,
-      latitude: event.latitude,
-      longitude: event.longitude,
-      pillList: event.pillList,
-      praia: event.praia,
-      participants: event.participants,
-      creatorId: event.creatorId,
-    }));
+    return response.map(serviceAdapter.toEventPreview);
   } catch (error) {
     throw error;
   }
