@@ -1,10 +1,10 @@
 import { useAppTheme } from "@/theme/useAppTheme";
-import { Image } from "react-native";
+import { Image, ImageStyle } from "react-native";
 
 type Props = {
   image: number;
-  width?: number;
-  height?: number;
+  width?: ImageStyle["width"];
+  height?: ImageStyle["height"];
 };
 
 export const GalleryItem = ({ image, width = 120, height = 120 }: Props) => {
@@ -14,8 +14,8 @@ export const GalleryItem = ({ image, width = 120, height = 120 }: Props) => {
     <Image
       source={image}
       style={{
-        width: { width },
-        height: { height },
+        width: width,
+        height: height,
         borderRadius: borderRadii.b5,
       }}
       resizeMode="cover"
