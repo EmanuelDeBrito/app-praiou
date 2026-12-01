@@ -6,9 +6,9 @@ import { Text } from "./Text";
 
 type Props = {
   id: number;
+  avatar: number;
   name: string;
   email: string;
-  avatar: number;
 };
 
 export const UserItem = ({ id, name, email, avatar }: Props) => {
@@ -60,6 +60,8 @@ const UserItemButton = ({
   isFriend,
   setIsFriend,
 }: UserItemButtonProps) => {
+  const { colors, opacity } = useAppTheme();
+
   const onPress = () => {
     console.log("ID do usuário: " + userId);
     setIsFriend(!isFriend);
@@ -68,13 +70,18 @@ const UserItemButton = ({
   return (
     <Pressable onPress={onPress}>
       <Box
-        paddingVertical="s2"
-        paddingHorizontal="s20"
-        backgroundColor={"text"}
-        opacity={isFriend ? 0.2 : 1}
-        borderRadius="b10"
+        paddingVertical="s4"
+        paddingHorizontal="s26"
+        borderRadius="rounded"
+        style={{
+          backgroundColor: isFriend ? opacity.userItemButton : colors.text,
+        }}
       >
-        <Text variant="text15" color={isFriend ? "text" : "background"}>
+        <Text
+          variant="placeholder"
+          color={isFriend ? "text" : "background"}
+          opacity={1}
+        >
           {isFriend ? "Rem" : "Add"}
         </Text>
       </Box>

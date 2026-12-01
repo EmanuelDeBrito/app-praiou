@@ -129,6 +129,7 @@ const theme = createTheme({
     inputBorder: "rgba(67, 67, 67, 0.1)",
     placeholder: "rgba(67, 67, 67, 0.5)",
     eventInfoItem: "rgba(67, 67, 67, 0.3)",
+    userItemButton: "rgba(67, 67, 67, 0.2)",
   },
 });
 

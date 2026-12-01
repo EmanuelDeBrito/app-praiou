@@ -1,14 +1,19 @@
 import { Box } from "@/components/Box";
 import { EventOptionItem } from "@/components/Event-Option-Item";
 import { useAppTheme } from "@/theme/useAppTheme";
+import { router } from "expo-router";
 import { ScrollView } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 type Props = {
+  eventId: number;
   toggleBottomSheetIsOpen: () => void;
 };
 
-export const EventDetailsOptions = ({ toggleBottomSheetIsOpen }: Props) => {
+export const EventDetailsOptions = ({
+  eventId,
+  toggleBottomSheetIsOpen,
+}: Props) => {
   const { spacing } = useAppTheme();
   const { bottom } = useSafeAreaInsets();
 
@@ -32,7 +37,9 @@ export const EventDetailsOptions = ({ toggleBottomSheetIsOpen }: Props) => {
         <EventOptionItem
           label="Participantes"
           iconName="people-outline"
-          onPress={() => {}}
+          onPress={() => {
+            router.navigate(`/(protected)/participants/${eventId}`);
+          }}
         />
         <EventOptionItem
           label="Localização"

@@ -71,6 +71,7 @@ const EventScreen = () => {
         )}
         {!isRegistered && (
           <EventDetailsOptions
+            eventId={event.id}
             toggleBottomSheetIsOpen={toggleBottomSheetIsOpen}
           />
         )}
