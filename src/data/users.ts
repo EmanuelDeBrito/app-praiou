@@ -13,4 +13,22 @@ export const users: UserType[] = [
     email: "barryallen@gmail.com",
     avatar: require("./images/avatar/barry.jpg"),
   },
+  {
+    id: 3,
+    name: "Bruce Wayne",
+    email: "brucewayne@gmail.com",
+    avatar: require("./images/avatar/bruce.jpg"),
+  },
+  {
+    id: 4,
+    name: "Tony Stark",
+    email: "tonystark@gmail.com",
+    avatar: require("./images/avatar/tony.jpg"),
+  },
+  {
+    id: 5,
+    name: "Carol Danvers",
+    email: "caroldanvers@gmail.com",
+    avatar: require("./images/avatar/carol.jpg"),
+  },
 ];

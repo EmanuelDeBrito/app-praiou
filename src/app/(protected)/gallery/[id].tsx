@@ -29,6 +29,8 @@ const GalleryScreen = () => {
     );
   };
 
+  console.log();
+
   return (
     <Container style={{ paddingVertical: spacing.s20 + top }}>
       <Box alignItems={"flex-start"}>
