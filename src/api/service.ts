@@ -1,3 +1,4 @@
+import { BeachType } from "@/types/beach";
 import { CityType } from "@/types/city";
 
 const apiURL = process.env.EXPO_PUBLIC_API_URL;
@@ -20,4 +21,24 @@ const getAllCities = async (): Promise<CityType[]> => {
   }
 };
 
-export const api = { getAllCities };
+const getAllBeaches = async (): Promise<BeachType[]> => {
+  try {
+    const request = await fetch(`${apiURL}/praias`);
+    const response: BeachType[] = await request.json();
+
+    console.log(response);
+
+    return response.map((beach) => ({
+      id: beach.id,
+      name: beach.name,
+      image: `${storageURL}/${beach.image}`,
+      latitude: beach.latitude,
+      longitude: beach.longitude,
+      cidade: beach.cidade,
+    }));
+  } catch (error) {
+    throw error;
+  }
+};
+
+export const api = { getAllCities, getAllBeaches };
