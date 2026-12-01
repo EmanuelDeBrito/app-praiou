@@ -4,7 +4,7 @@ import { Container } from "@/components/Container";
 import { NotFound } from "@/components/Not-Found";
 import { SearchInput } from "@/components/Search-Input";
 import { Header } from "@/containers/Header";
-import { useBeaches } from "@/hooks/useBeaches";
+import { useBeachesMock } from "@/hooks/useBeaches";
 import { useDebounce } from "@/hooks/useDebounce";
 import { useAppTheme } from "@/theme/useAppTheme";
 import { BeachType } from "@/types/beach";
@@ -23,7 +23,7 @@ const BeachScreen = () => {
 
   const debouncedBeach = useDebounce(beach);
 
-  const { beachesList } = useBeaches({
+  const { beachesList } = useBeachesMock({
     cityId: id as string,
     beachName: debouncedBeach,
   });

@@ -1,11 +1,56 @@
+import { api } from "@/api/service";
 import { beaches } from "@/data/beaches";
+import { BeachType } from "@/types/beach";
+import { useEffect, useState } from "react";
 
 type Props = {
   cityId: string;
   beachName?: string;
 };
 
-export const useBeaches = ({ cityId, beachName }: Props) => {
+type UseBeachesReturn = {
+  beaches?: BeachType[];
+  isLoading: boolean;
+  error: unknown;
+};
+
+export const useBeaches = ({ cityId, beachName }: Props): UseBeachesReturn => {
+  const [beaches, setBeaches] = useState<BeachType[]>();
+  const [loading, setLoading] = useState<boolean>(true);
+  const [error, setError] = useState<unknown>(null);
+
+  const fetchData = async () => {
+    try {
+      setLoading(true);
+      const beaches = await api.getAllBeaches(cityId);
+      setBeaches(beaches);
+    } catch (error) {
+      setError(error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchData();
+  }, []);
+
+  if (beachName) {
+    let filteredBeachesList = beaches?.filter((beach) => {
+      return beach.name.toLowerCase().includes(beachName.toLowerCase());
+    });
+
+    setBeaches(filteredBeachesList);
+  }
+
+  return {
+    beaches: beaches,
+    error: error,
+    isLoading: loading,
+  };
+};
+
+export const useBeachesMock = ({ cityId, beachName }: Props) => {
   let beachesList = [...beaches];
 
   beachesList = beachesList.filter((beach) => {
