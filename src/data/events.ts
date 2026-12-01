@@ -17,7 +17,7 @@ export const events: EventType[] = [
     longitude: 333,
     pillList: ["03/11", "18:00", "6 pessoas"],
     praia: "praia-do-sonho",
-    participants: [2, 3, 4],
+    participants: [1, 2, 3, 4],
     creatorId: 1,
   },
   {
@@ -36,7 +36,7 @@ export const events: EventType[] = [
     longitude: 333,
     pillList: ["03/11", "16:00", "4 pessoas"],
     praia: "praia-do-sonho",
-    participants: [2, 3, 4],
+    participants: [1, 2, 3],
     creatorId: 1,
   },
   {

@@ -6,17 +6,18 @@ import { NotFound } from "@/components/Not-Found";
 import { usePosts } from "@/hooks/usePosts";
 import { useAppTheme } from "@/theme/useAppTheme";
 import { PostType } from "@/types/post";
-import { router } from "expo-router";
+import { router, useLocalSearchParams } from "expo-router";
 import { ListRenderItemInfo, useWindowDimensions } from "react-native";
 import Animated, { FadingTransition } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 const GalleryScreen = () => {
+  const { id } = useLocalSearchParams();
   const { spacing } = useAppTheme();
   const { top, bottom } = useSafeAreaInsets();
   const { width } = useWindowDimensions();
 
-  const { posts } = usePosts(1);
+  const { posts } = usePosts(parseInt(id as string));
 
   const HORIZONTAL_PADDING = spacing.s16;
   const GAP = spacing.s16;
