@@ -7,6 +7,10 @@ import { StatusBar } from "react-native";
 
 SplashScreen.preventAutoHideAsync();
 
+if (__DEV__) {
+  require("../../ReactotronConfig");
+}
+
 const RootLayout = () => {
   const [loaded] = useFonts({
     SpaceGroteskLight: require("../../assets/fonts/SpaceGrotesk-Light.ttf"),
