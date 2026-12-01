@@ -1,6 +1,6 @@
 import { api } from "@/api/service";
 import { beaches } from "@/data/beaches";
-import { BeachType } from "@/types/beach";
+import { BeachType } from "@/domain/beach/beach";
 import { useEffect, useState } from "react";
 
 type Props = {

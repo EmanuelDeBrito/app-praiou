@@ -1,4 +1,4 @@
-import { CityType } from "@/types/city";
+import { CityType } from "@/domain/city/city";
 
 export const cities: CityType[] = [
   {

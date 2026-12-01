@@ -1,6 +1,6 @@
 import { api } from "@/api/service";
 import { cities } from "@/data/cities";
-import { CityType } from "@/types/city";
+import { CityType } from "@/domain/city/city";
 import { useEffect, useState } from "react";
 
 type Props = {

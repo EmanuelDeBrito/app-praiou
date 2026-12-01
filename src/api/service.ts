@@ -1,6 +1,6 @@
-import { BeachType } from "@/types/beach";
-import { CityType } from "@/types/city";
-import { EventPreview, EventType } from "@/types/event";
+import { BeachType } from "@/domain/beach/beach";
+import { CityType } from "@/domain/city/city";
+import { EventPreview, EventType } from "@/domain/event/event";
 import { serviceAdapter } from "./serviceAdapter";
 
 const apiURL = process.env.EXPO_PUBLIC_API_URL;

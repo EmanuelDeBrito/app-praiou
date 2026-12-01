@@ -1,4 +1,4 @@
-import { PostType } from "@/types/post";
+import { PostType } from "@/domain/post/post";
 
 export const posts: PostType[] = [
   {

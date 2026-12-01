@@ -1,6 +1,6 @@
 import { api } from "@/api/service";
 import { events } from "@/data/events";
-import { EventPreview } from "@/types/event";
+import { EventPreview } from "@/domain/event/event";
 import { useEffect, useState } from "react";
 
 type Props = {
