@@ -3,7 +3,7 @@ import { Redirect, Stack } from "expo-router";
 const isLoggedIn: boolean = false;
 
 const ProtectedLayout = () => {
-  if (isLoggedIn) {
+  if (!isLoggedIn) {
     return <Redirect href={"/sign-in"} />;
   }
 

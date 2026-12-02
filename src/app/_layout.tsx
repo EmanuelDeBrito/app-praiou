@@ -29,8 +29,8 @@ const RootLayout = () => {
   return (
     <RepositoryProvider value={inMemoryRepository}>
       <ThemeProvider theme={theme}>
-        <Stack>
-          <Stack.Screen name="(protected)" options={{ headerShown: false }} />
+        <Stack screenOptions={{ headerShown: false }}>
+          <Stack.Screen name="(protected)" />
           <Stack.Screen name="sign-in" />
         </Stack>
         <StatusBar barStyle="dark-content" />
