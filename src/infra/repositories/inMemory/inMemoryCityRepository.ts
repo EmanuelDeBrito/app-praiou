@@ -6,6 +6,8 @@ export class InMemoryCityRepository implements ICityRepository {
   async getAllCities(): Promise<CityType[]> {
     let citiesList = [...cities];
 
+    // console.log(citiesList);
+
     return citiesList;
   }
 }

@@ -1,7 +1,6 @@
-import { beaches } from "@/data/beaches";
 import { BeachType } from "@/domain/beach/beach";
 import { useRepositoryContext } from "@/infra/repositories/Repository-Provider";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 type Props = {
   cityId: string;
@@ -35,35 +34,21 @@ export const useBeaches = ({ cityId, beachName }: Props): UseBeachesReturn => {
 
   useEffect(() => {
     fetchData();
-  }, []);
+  }, [cityId]);
 
-  if (beachName) {
-    let filteredBeachesList = beaches?.filter((beach) => {
-      return beach.name.toLowerCase().includes(beachName.toLowerCase());
-    });
+  const filteredBeaches = useMemo(() => {
+    if (!beachName?.trim() || !beaches) {
+      return beaches;
+    }
 
-    setBeaches(filteredBeachesList);
-  }
+    return beaches.filter((item) =>
+      item.name.toLowerCase().includes(beachName.toLowerCase()),
+    );
+  }, [beaches, beachName]);
 
   return {
-    beaches: beaches,
+    beaches: filteredBeaches,
     error: error,
     isLoading: loading,
   };
-};
-
-export const useBeachesMock = ({ cityId, beachName }: Props) => {
-  let beachesList = [...beaches];
-
-  beachesList = beachesList.filter((beach) => {
-    return beach.cidade === cityId;
-  });
-
-  if (beachName) {
-    beachesList = beachesList.filter((beach) => {
-      return beach.name.toLowerCase().includes(beachName.toLowerCase());
-    });
-  }
-
-  return { beachesList };
 };

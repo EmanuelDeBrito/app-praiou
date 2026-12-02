@@ -5,7 +5,7 @@ import { NotFound } from "@/components/Not-Found";
 import { SearchInput } from "@/components/Search-Input";
 import { Header } from "@/containers/Header";
 import { BeachType } from "@/domain/beach/beach";
-import { useBeachesMock } from "@/domain/beach/operations/useBeaches";
+import { useBeaches } from "@/domain/beach/operations/useBeaches";
 import { useDebounce } from "@/hooks/useDebounce";
 import { useAppTheme } from "@/theme/useAppTheme";
 import { useLocalSearchParams } from "expo-router";
@@ -23,7 +23,7 @@ const BeachScreen = () => {
 
   const debouncedBeach = useDebounce(beach);
 
-  const { beachesList } = useBeachesMock({
+  const { beaches } = useBeaches({
     cityId: id as string,
     beachName: debouncedBeach,
   });
@@ -45,7 +45,7 @@ const BeachScreen = () => {
       <Container>
         <Animated.FlatList
           itemLayoutAnimation={FadingTransition.duration(400)}
-          data={beachesList}
+          data={beaches}
           renderItem={renderItem}
           keyExtractor={(item) => item.id.toString()}
           showsVerticalScrollIndicator={false}
