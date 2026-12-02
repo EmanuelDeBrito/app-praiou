@@ -10,6 +10,7 @@ type Props = {
   value: string;
   password?: boolean;
   errorMessage?: string;
+  forgotPassword?: boolean;
   onChange: (text: string) => void;
 };
 
@@ -19,6 +20,7 @@ export const Input = ({
   value,
   password,
   errorMessage,
+  forgotPassword,
   onChange,
 }: Props) => {
   const { colors, textVariants, opacity } = useAppTheme();
@@ -58,11 +60,21 @@ export const Input = ({
           onChangeText={onChange}
         />
       </Box>
-      {errorMessage && (
-        <Text variant="text15" color="error">
-          {errorMessage}
-        </Text>
-      )}
+      <Box
+        flexDirection="row"
+        justifyContent={
+          errorMessage && errorMessage ? "space-between" : "flex-end"
+        }
+        alignItems="center"
+        width="100%"
+      >
+        {errorMessage && (
+          <Text variant="text15" color="error">
+            {errorMessage}
+          </Text>
+        )}
+        {forgotPassword && <Text variant="text14">Esqueceu a senha?</Text>}
+      </Box>
     </Box>
   );
 };

@@ -1,5 +1,6 @@
 import { useSignIn } from "@/domain/repositories/auth/operations/useSignIn";
 import { Box } from "@/ui/components/Box";
+import { Button } from "@/ui/components/Button";
 import { Container } from "@/ui/components/Container";
 import { Input } from "@/ui/components/Input";
 import { Logo } from "@/ui/components/Logo";
@@ -40,7 +41,12 @@ const SignInScreen = () => {
           value={password}
           onChange={setPassword}
           password
+          forgotPassword
+          errorMessage={""}
         />
+        <Box mt="s14">
+          <Button label="Login" onPress={handleOnPress} />
+        </Box>
       </Box>
     </Container>
   );

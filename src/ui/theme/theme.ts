@@ -112,6 +112,10 @@ const theme = createTheme({
     text15: {
       fontSize: 15,
     },
+    text14: {
+      fontSize: 14,
+      textDecorationLine: "underline",
+    },
     text12: {
       fontSize: 12,
     },
