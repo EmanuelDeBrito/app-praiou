@@ -1,9 +1,16 @@
+import { useSignIn } from "@/domain/repositories/auth/operations/useSignIn";
 import { useState } from "react";
-import { TextInput, View } from "react-native";
+import { Button, TextInput, View } from "react-native";
 
 const SignInScreen = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+
+  const { signIn } = useSignIn();
+
+  const handleOnPress = () => {
+    signIn({ email, password });
+  };
 
   return (
     <View
@@ -33,10 +40,12 @@ const SignInScreen = () => {
           borderWidth: 2,
           borderColor: "#000",
           color: "#000",
+          marginBottom: 20,
         }}
         value={password}
         onChangeText={setPassword}
       />
+      <Button title="Enviar" onPress={handleOnPress} />
     </View>
   );
 };
