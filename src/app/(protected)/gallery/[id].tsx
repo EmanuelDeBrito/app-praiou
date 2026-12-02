@@ -1,5 +1,5 @@
+import { usePosts } from "@/domain/repositories/post/operations/usePosts";
 import { PostType } from "@/domain/repositories/post/post";
-import { usePosts } from "@/hooks/usePosts";
 import { Box } from "@/ui/components/Box";
 import { Container } from "@/ui/components/Container";
 import { GalleryItem } from "@/ui/components/Gallery-Item";
