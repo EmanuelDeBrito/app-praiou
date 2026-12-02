@@ -1,4 +1,4 @@
-import { useAppTheme } from "@/theme/useAppTheme";
+import { useAppTheme } from "@/ui/theme/useAppTheme";
 import { useState } from "react";
 import { TextInput, TextInputProps } from "react-native";
 import { Box, BoxProps } from "./Box";

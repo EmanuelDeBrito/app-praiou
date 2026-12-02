@@ -1,6 +1,6 @@
 import { Box } from "@/components/Box";
 import { EventOptionItem } from "@/components/Event-Option-Item";
-import { useAppTheme } from "@/theme/useAppTheme";
+import { useAppTheme } from "@/ui/theme/useAppTheme";
 import { router } from "expo-router";
 import { ScrollView } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";

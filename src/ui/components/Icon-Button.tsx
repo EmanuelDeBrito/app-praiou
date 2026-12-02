@@ -1,4 +1,4 @@
-import { ThemeColors } from "@/theme/theme";
+import { ThemeColors } from "@/ui/theme/theme";
 import { Pressable } from "react-native";
 import { Box } from "./Box";
 import { Icon, IoniconsName } from "./Icon";

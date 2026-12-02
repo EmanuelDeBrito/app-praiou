@@ -1,4 +1,4 @@
-import { Repositories } from "@/domain/repositories";
+import { Repositories } from "@/domain/repositories/repositories";
 import { javalinBeachRepository } from "./javalinBeachRepository";
 import { javalinCityRepository } from "./javalinCityRepository";
 import { javalinEventRepository } from "./javalinEventRepository";

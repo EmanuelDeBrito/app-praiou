@@ -1,5 +1,5 @@
-import { ThemeColors } from "@/theme/theme";
-import { useAppTheme } from "@/theme/useAppTheme";
+import { ThemeColors } from "@/ui/theme/theme";
+import { useAppTheme } from "@/ui/theme/useAppTheme";
 import { Box } from "./Box";
 import { Icon, IoniconsName } from "./Icon";
 import { Text } from "./Text";

@@ -1,4 +1,4 @@
-import { Theme } from "@/theme/theme";
+import { Theme } from "@/ui/theme/theme";
 import { createText } from "@shopify/restyle";
 
 export const Text = createText<Theme>();

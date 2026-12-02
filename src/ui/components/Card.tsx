@@ -1,4 +1,4 @@
-import { useAppTheme } from "@/theme/useAppTheme";
+import { useAppTheme } from "@/ui/theme/useAppTheme";
 import { Href, Link } from "expo-router";
 import { ImageBackground, Pressable } from "react-native";
 import { BlackOpacity } from "./Black-Opacity";

@@ -1,5 +1,5 @@
 import { Icon } from "@/components/Icon";
-import { useAppTheme } from "@/theme/useAppTheme";
+import { useAppTheme } from "@/ui/theme/useAppTheme";
 import { Tabs } from "expo-router";
 
 const TabsLayout = () => {

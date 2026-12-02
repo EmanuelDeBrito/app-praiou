@@ -1,4 +1,4 @@
-import { useAppTheme } from "@/theme/useAppTheme";
+import { useAppTheme } from "@/ui/theme/useAppTheme";
 import { Image, ImageStyle } from "react-native";
 
 type Props = {

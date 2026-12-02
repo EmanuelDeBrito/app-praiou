@@ -1,4 +1,4 @@
-import { UserType } from "@/domain/user/user";
+import { UserType } from "@/domain/repositories/user/user";
 
 export const users: UserType[] = [
   {

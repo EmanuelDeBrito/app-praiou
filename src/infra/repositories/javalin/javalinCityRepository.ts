@@ -1,5 +1,5 @@
-import { CityType } from "@/domain/city/city";
-import { ICityRepository } from "@/domain/city/ICityRepository";
+import { CityType } from "@/domain/repositories/city/city";
+import { ICityRepository } from "@/domain/repositories/city/ICityRepository";
 import { javalinAdapter } from "./javalinAdapter";
 
 export const apiURL = process.env.EXPO_PUBLIC_API_URL;

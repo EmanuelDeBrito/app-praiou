@@ -1,5 +1,5 @@
-import { EventPreview, EventType } from "@/domain/event/event";
-import { IEventRepository } from "@/domain/event/IEventRepository";
+import { EventPreview, EventType } from "@/domain/repositories/event/event";
+import { IEventRepository } from "@/domain/repositories/event/IEventRepository";
 import { javalinAdapter } from "./javalinAdapter";
 import { apiURL } from "./javalinCityRepository";
 

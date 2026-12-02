@@ -1,9 +1,9 @@
 import { Container } from "@/components/Container";
-import { ProfileGallery } from "@/containers/Profile-Gallery";
-import { ProfileOptions } from "@/containers/Profile-Options";
-import { ProfileUserInfo } from "@/containers/Profile-User-Info";
 import { usePosts } from "@/hooks/usePosts";
 import { useUser } from "@/hooks/useUser";
+import { ProfileGallery } from "@/ui/containers/Profile-Gallery";
+import { ProfileOptions } from "@/ui/containers/Profile-Options";
+import { ProfileUserInfo } from "@/ui/containers/Profile-User-Info";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 const ProfileScreen = () => {

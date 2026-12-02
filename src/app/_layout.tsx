@@ -1,6 +1,6 @@
 import { inMemoryRepository } from "@/infra/repositories/inMemory";
 import { RepositoryProvider } from "@/infra/repositories/Repository-Provider";
-import theme from "@/theme/theme";
+import theme from "@/ui/theme/theme";
 import { ThemeProvider } from "@shopify/restyle";
 import { useFonts } from "expo-font";
 import { Stack } from "expo-router";

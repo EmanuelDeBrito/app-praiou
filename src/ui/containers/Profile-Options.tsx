@@ -1,6 +1,6 @@
 import { Box } from "@/components/Box";
 import { ProfileItem } from "@/components/Profile-Item";
-import { UserType } from "@/domain/user/user";
+import { UserType } from "@/domain/repositories/user/user";
 import { router } from "expo-router";
 
 type Props = {

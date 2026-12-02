@@ -1,4 +1,4 @@
-import { Repositories } from "@/domain/repositories";
+import { Repositories } from "@/domain/repositories/repositories";
 import { createContext, useContext } from "react";
 
 const RepositoryContext = createContext<Repositories>({} as Repositories);

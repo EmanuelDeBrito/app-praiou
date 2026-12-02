@@ -1,5 +1,5 @@
-import { CityType } from "@/domain/city/city";
 import { useQueryFilter } from "@/domain/operations/useQueryFilter";
+import { CityType } from "@/domain/repositories/city/city";
 import { useRepositoryContext } from "@/infra/repositories/Repository-Provider";
 
 type Props = {

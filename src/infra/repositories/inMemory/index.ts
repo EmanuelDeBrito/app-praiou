@@ -1,4 +1,4 @@
-import { Repositories } from "@/domain/repositories";
+import { Repositories } from "@/domain/repositories/repositories";
 import { InMemoryBeachRepository } from "./inMemoryBeachRepository";
 import { InMemoryCityRepository } from "./inMemoryCityRepository";
 import { InMemoryEventRepository } from "./inMemoryEventRepository";

@@ -1,4 +1,4 @@
-import { useAppTheme } from "@/theme/useAppTheme";
+import { useAppTheme } from "@/ui/theme/useAppTheme";
 import { Dispatch, SetStateAction, useState } from "react";
 import { Image, Pressable } from "react-native";
 import { Box } from "./Box";

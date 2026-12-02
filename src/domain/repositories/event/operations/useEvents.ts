@@ -1,5 +1,5 @@
-import { EventPreview } from "@/domain/event/event";
 import { useQueryFilter } from "@/domain/operations/useQueryFilter";
+import { EventPreview } from "@/domain/repositories/event/event";
 import { useRepositoryContext } from "@/infra/repositories/Repository-Provider";
 
 type Props = {

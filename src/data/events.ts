@@ -1,4 +1,4 @@
-import { EventType } from "@/domain/event/event";
+import { EventType } from "@/domain/repositories/event/event";
 
 export const events: EventType[] = [
   {

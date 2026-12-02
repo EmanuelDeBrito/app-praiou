@@ -1,6 +1,6 @@
 import { BeachType } from "@/domain/beach/beach";
-import { CityType } from "@/domain/city/city";
-import { EventPreview, EventType } from "@/domain/event/event";
+import { CityType } from "@/domain/repositories/city/city";
+import { EventPreview, EventType } from "@/domain/repositories/event/event";
 
 const storageURL = process.env.EXPO_PUBLIC_API_STORAGE_URL;
 
