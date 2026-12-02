@@ -9,7 +9,7 @@ import { EventDetailsInfo } from "@/containers/Event-Details-Info";
 import { EventDetailsItems } from "@/containers/Event-Details-Items";
 import { EventDetailsLocation } from "@/containers/Event-Details-Location";
 import { EventDetailsOptions } from "@/containers/Event-Details-Options";
-import { useEvent } from "@/hooks/useEvent";
+import { useEvent } from "@/domain/event/operations/useEvent";
 import { useLocation } from "@/hooks/useLocation";
 import { useLocalSearchParams } from "expo-router";
 import { useState } from "react";
@@ -23,7 +23,7 @@ const EventScreen = () => {
   const [isRegistered, setIsRegistered] = useState(false);
   const bottomSheetIsOpen = useSharedValue(false);
 
-  const event = useEvent({ eventId: parseInt(id as string) });
+  const { event } = useEvent({ eventId: parseInt(id as string) });
 
   if (!event) {
     return (

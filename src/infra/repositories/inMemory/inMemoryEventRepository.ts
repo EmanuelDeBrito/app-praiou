@@ -1,5 +1,5 @@
 import { events } from "@/data/events";
-import { EventPreview } from "@/domain/event/event";
+import { EventPreview, EventType } from "@/domain/event/event";
 import { IEventRepository } from "@/domain/event/IEventRepository";
 
 export class InMemoryEventRepository implements IEventRepository {
@@ -13,5 +13,16 @@ export class InMemoryEventRepository implements IEventRepository {
     // console.log(eventsList);
 
     return eventsList;
+  }
+  async getEvent(eventId: number): Promise<EventType> {
+    let evento = events.find((evento) => evento.id === eventId);
+
+    if (!evento) {
+      throw new Error("Evento não encontrado!");
+    }
+
+    console.log(evento);
+
+    return evento;
   }
 }

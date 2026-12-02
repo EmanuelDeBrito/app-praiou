@@ -7,13 +7,13 @@ type Props = {
   eventName?: string;
 };
 
-type UseEventReturn = {
+type UseEventsReturn = {
   events?: EventPreview[];
   isLoading: boolean;
   error: unknown;
 };
 
-export const useEvents = ({ beachId, eventName }: Props): UseEventReturn => {
+export const useEvents = ({ beachId, eventName }: Props): UseEventsReturn => {
   const { event } = useRepositoryContext();
 
   const [events, setEvents] = useState<EventPreview[]>();
