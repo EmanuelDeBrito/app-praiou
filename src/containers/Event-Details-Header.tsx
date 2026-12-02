@@ -6,7 +6,7 @@ import { Alert, ImageBackground, Share } from "react-native";
 
 type Props = {
   name: string;
-  image: number;
+  image: number | string;
   city: string;
   beach: string;
   date: string;
@@ -39,7 +39,10 @@ export const EventDetailsHeader = ({
   };
 
   return (
-    <ImageBackground source={image} style={{ width: "100%", height: 230 }}>
+    <ImageBackground
+      source={typeof image === "number" ? image : { uri: image }}
+      style={{ width: "100%", height: 230 }}
+    >
       <BlackOpacity />
       <Box
         flexDirection={"row"}
