@@ -3,7 +3,7 @@ import { IStorage } from "./IStorage";
 
 const StorageContext = createContext<IStorage>({} as IStorage);
 
-export const FeedbackProvider = StorageContext.Provider;
+export const StorageProvider = StorageContext.Provider;
 
 export const useStorageContext = (): IStorage => {
   const context = useContext(StorageContext);
