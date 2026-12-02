@@ -3,4 +3,5 @@ export type UserType = {
   name: string;
   email: string;
   avatar: number | string;
+  token: string;
 };
