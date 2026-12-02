@@ -1,3 +1,4 @@
+import { AuthContextProvider } from "@/domain/repositories/auth/Auth-Context";
 import { alertFeedback } from "@/infra/feedback/alert/alertFeedback";
 import { FeedbackProvider } from "@/infra/feedback/Feedback-Provider";
 import { inMemoryRepository } from "@/infra/repositories/inMemory";
@@ -29,17 +30,19 @@ const RootLayout = () => {
   }
 
   return (
-    <FeedbackProvider value={alertFeedback}>
-      <RepositoryProvider value={inMemoryRepository}>
-        <ThemeProvider theme={theme}>
-          <Stack screenOptions={{ headerShown: false }}>
-            <Stack.Screen name="(protected)" />
-            <Stack.Screen name="sign-in" />
-          </Stack>
-          <StatusBar barStyle="dark-content" />
-        </ThemeProvider>
-      </RepositoryProvider>
-    </FeedbackProvider>
+    <AuthContextProvider>
+      <FeedbackProvider value={alertFeedback}>
+        <RepositoryProvider value={inMemoryRepository}>
+          <ThemeProvider theme={theme}>
+            <Stack screenOptions={{ headerShown: false }}>
+              <Stack.Screen name="(protected)" />
+              <Stack.Screen name="sign-in" />
+            </Stack>
+            <StatusBar barStyle="dark-content" />
+          </ThemeProvider>
+        </RepositoryProvider>
+      </FeedbackProvider>
+    </AuthContextProvider>
   );
 };
 
