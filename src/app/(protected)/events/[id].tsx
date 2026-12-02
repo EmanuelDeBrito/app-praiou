@@ -5,7 +5,7 @@ import { NotFound } from "@/components/Not-Found";
 import { SearchInput } from "@/components/Search-Input";
 import { Header } from "@/containers/Header";
 import { EventPreview } from "@/domain/event/event";
-import { useEventsMock } from "@/domain/event/operations/useEvents";
+import { useEvents } from "@/domain/event/operations/useEvents";
 import { useDebounce } from "@/hooks/useDebounce";
 import { useAppTheme } from "@/theme/useAppTheme";
 import { useLocalSearchParams } from "expo-router";
@@ -23,7 +23,7 @@ const EventsScreen = () => {
 
   const debouncedEvent = useDebounce(event);
 
-  const { eventsList } = useEventsMock({
+  const { events } = useEvents({
     beachId: id as string,
     eventName: debouncedEvent,
   });
@@ -46,7 +46,7 @@ const EventsScreen = () => {
       <Container>
         <Animated.FlatList
           itemLayoutAnimation={FadingTransition.duration(400)}
-          data={eventsList}
+          data={events}
           renderItem={renderItem}
           keyExtractor={(item) => item.id.toString()}
           showsVerticalScrollIndicator={false}

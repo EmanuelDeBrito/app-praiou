@@ -1,7 +1,6 @@
-import { events } from "@/data/events";
 import { EventPreview } from "@/domain/event/event";
 import { useRepositoryContext } from "@/infra/repositories/Repository-Provider";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 type Props = {
   beachId: string;
@@ -37,33 +36,19 @@ export const useEvents = ({ beachId, eventName }: Props): UseEventReturn => {
     fetchData();
   }, []);
 
-  if (eventName) {
-    let filteredEventsList = events?.filter((event) => {
-      return event.name.toLowerCase().includes(eventName.toLowerCase());
-    });
+  const filteredEvents = useMemo(() => {
+    if (!eventName?.trim() || !events) {
+      return events;
+    }
 
-    setEvents(filteredEventsList);
-  }
+    return events.filter((item) =>
+      item.name.toLowerCase().includes(eventName.toLowerCase()),
+    );
+  }, [events, eventName]);
 
   return {
-    events: events,
+    events: filteredEvents,
     error: error,
     isLoading: loading,
   };
-};
-
-export const useEventsMock = ({ beachId, eventName }: Props) => {
-  let eventsList = [...events];
-
-  eventsList = eventsList.filter((event) => {
-    return event.praia === beachId;
-  });
-
-  if (eventName) {
-    eventsList = eventsList.filter((event) => {
-      return event.name.toLowerCase().includes(eventName.toLowerCase());
-    });
-  }
-
-  return { eventsList };
 };
