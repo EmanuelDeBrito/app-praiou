@@ -1,4 +1,4 @@
-import { useFetchData } from "@/hooks/useFetchData";
+import { useQuery } from "@/domain/operations/useQuery";
 import { useRepositoryContext } from "@/infra/repositories/Repository-Provider";
 import { EventType } from "../event";
 
@@ -15,7 +15,7 @@ type UseEventReturn = {
 export const useEvent = ({ eventId }: Props): UseEventReturn => {
   const { event } = useRepositoryContext();
 
-  const { data, isLoading, error } = useFetchData(
+  const { data, isLoading, error } = useQuery(
     () => event.getEvent(eventId),
     [eventId],
   );

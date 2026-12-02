@@ -1,5 +1,5 @@
 import { CityType } from "@/domain/city/city";
-import { useFetchList } from "@/hooks/useFetchList";
+import { useQueryFilter } from "@/domain/operations/useQueryFilter";
 import { useRepositoryContext } from "@/infra/repositories/Repository-Provider";
 
 type Props = {
@@ -15,7 +15,7 @@ type UseCitiesReturn = {
 export const useCities = ({ cityName }: Props): UseCitiesReturn => {
   const { city } = useRepositoryContext();
 
-  const { data, isLoading, error } = useFetchList(
+  const { data, isLoading, error } = useQueryFilter(
     () => city.getAllCities(),
     cityName,
   );

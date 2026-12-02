@@ -1,19 +1,16 @@
 import { DependencyList, useMemo } from "react";
-import { useFetchData } from "./useFetchData";
+import { useQuery } from "./useQuery";
 
 type WithName = {
   name: string;
 };
 
-export function useFetchList<ItemT extends WithName>(
+export function useQueryFilter<ItemT extends WithName>(
   requestFunction: () => Promise<ItemT[]>,
   searchTerm?: string,
   dependencies: DependencyList = [],
 ) {
-  const { data, isLoading, error } = useFetchData(
-    requestFunction,
-    dependencies,
-  );
+  const { data, isLoading, error } = useQuery(requestFunction, dependencies);
 
   const filteredData = useMemo(() => {
     if (!searchTerm?.trim() || !data) {

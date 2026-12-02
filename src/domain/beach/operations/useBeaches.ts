@@ -1,5 +1,5 @@
 import { BeachType } from "@/domain/beach/beach";
-import { useFetchList } from "@/hooks/useFetchList";
+import { useQueryFilter } from "@/domain/operations/useQueryFilter";
 import { useRepositoryContext } from "@/infra/repositories/Repository-Provider";
 
 type Props = {
@@ -16,7 +16,7 @@ type UseBeachesReturn = {
 export const useBeaches = ({ cityId, beachName }: Props): UseBeachesReturn => {
   const { beach } = useRepositoryContext();
 
-  const { data, isLoading, error } = useFetchList(
+  const { data, isLoading, error } = useQueryFilter(
     () => beach.getAllBeaches(cityId),
     beachName,
     [cityId],

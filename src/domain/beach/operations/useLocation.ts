@@ -1,4 +1,4 @@
-import { useFetchData } from "@/hooks/useFetchData";
+import { useQuery } from "@/domain/operations/useQuery";
 import { useRepositoryContext } from "@/infra/repositories/Repository-Provider";
 
 type Props = {
@@ -8,7 +8,7 @@ type Props = {
 export const useLocation = ({ beachId }: Props) => {
   const { beach } = useRepositoryContext();
 
-  const { data, isLoading, error } = useFetchData(
+  const { data, isLoading, error } = useQuery(
     () => (beachId ? beach.getLocation(beachId) : Promise.resolve(undefined)),
     [beachId],
   );

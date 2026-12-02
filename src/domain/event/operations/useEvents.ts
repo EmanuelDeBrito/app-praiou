@@ -1,5 +1,5 @@
 import { EventPreview } from "@/domain/event/event";
-import { useFetchList } from "@/hooks/useFetchList";
+import { useQueryFilter } from "@/domain/operations/useQueryFilter";
 import { useRepositoryContext } from "@/infra/repositories/Repository-Provider";
 
 type Props = {
@@ -16,7 +16,7 @@ type UseEventsReturn = {
 export const useEvents = ({ beachId, eventName }: Props): UseEventsReturn => {
   const { event } = useRepositoryContext();
 
-  const { data, isLoading, error } = useFetchList(
+  const { data, isLoading, error } = useQueryFilter(
     () => event.getAllEvents(beachId),
     eventName,
     [beachId],

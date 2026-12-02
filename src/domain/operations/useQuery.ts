@@ -6,7 +6,7 @@ type UseFetchDataReturn<DataT> = {
   error: unknown;
 };
 
-export function useFetchData<DataT>(
+export function useQuery<DataT>(
   requestFunction: () => Promise<DataT>,
   dependencies: DependencyList = [],
 ): UseFetchDataReturn<DataT> {
