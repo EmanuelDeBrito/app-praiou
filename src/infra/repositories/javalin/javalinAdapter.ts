@@ -32,4 +32,4 @@ const toEventPreview = (event: EventType): EventPreview => {
   };
 };
 
-export const serviceAdapter = { toCity, toBeach, toEventPreview };
+export const javalinAdapter = { toCity, toBeach, toEventPreview };
