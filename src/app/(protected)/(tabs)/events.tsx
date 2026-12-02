@@ -5,9 +5,9 @@ import { NotFound } from "@/components/Not-Found";
 import { SearchInput } from "@/components/Search-Input";
 import { Tabs } from "@/components/Tabs";
 import { EventPreview } from "@/domain/event/event";
+import { useMyEvents } from "@/domain/event/operations/useMyEvents";
+import { useMyInscriptions } from "@/domain/event/operations/useMyInscriptions";
 import { useDebounce } from "@/hooks/useDebounce";
-import { useMyEvents } from "@/hooks/useMyEvents";
-import { useMyInscriptions } from "@/hooks/useMyInscriptions";
 import { useAppTheme } from "@/theme/useAppTheme";
 import { useScrollToTop } from "expo-router";
 import { useRef, useState } from "react";
@@ -23,12 +23,12 @@ const EventsScreen = () => {
 
   const debouncedEvent = useDebounce(event);
 
-  const { myEventsList } = useMyEvents({
+  const { myEvents } = useMyEvents({
     userId: 1,
     eventName: debouncedEvent,
   });
 
-  const { myInscriptionsList } = useMyInscriptions({
+  const { myInscriptions } = useMyInscriptions({
     userId: 1,
     eventName: debouncedEvent,
   });
@@ -60,9 +60,7 @@ const EventsScreen = () => {
         <Animated.FlatList
           ref={flatListRef}
           itemLayoutAnimation={FadingTransition.duration(400)}
-          data={
-            tabSelected === "Meus Eventos" ? myEventsList : myInscriptionsList
-          }
+          data={tabSelected === "Meus Eventos" ? myEvents : myInscriptions}
           renderItem={renderItem}
           keyExtractor={(item) => item.id.toString()}
           showsVerticalScrollIndicator={false}

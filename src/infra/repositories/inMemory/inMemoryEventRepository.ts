@@ -14,6 +14,7 @@ export class InMemoryEventRepository implements IEventRepository {
 
     return eventsList;
   }
+
   async getEvent(eventId: number): Promise<EventType> {
     let evento = events.find((evento) => evento.id === eventId);
 
@@ -24,5 +25,29 @@ export class InMemoryEventRepository implements IEventRepository {
     // console.log(evento);
 
     return evento;
+  }
+
+  async getMyEvents(userId: number): Promise<EventType[]> {
+    let myEventsList = [...events];
+
+    myEventsList = events.filter((item) => {
+      return item.creatorId === userId;
+    });
+
+    console.log(myEventsList);
+
+    return myEventsList;
+  }
+
+  async getMyInscriptions(userId: number): Promise<EventType[]> {
+    let myInscriptionsList = [...events];
+
+    myInscriptionsList = events.filter((item) => {
+      return item.participants.includes(userId);
+    });
+
+    console.log(myInscriptionsList);
+
+    return myInscriptionsList;
   }
 }
