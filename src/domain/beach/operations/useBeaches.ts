@@ -1,6 +1,6 @@
 import { BeachType } from "@/domain/beach/beach";
+import { useFetchList } from "@/hooks/useFetchList";
 import { useRepositoryContext } from "@/infra/repositories/Repository-Provider";
-import { useEffect, useMemo, useState } from "react";
 
 type Props = {
   cityId: string;
@@ -16,39 +16,15 @@ type UseBeachesReturn = {
 export const useBeaches = ({ cityId, beachName }: Props): UseBeachesReturn => {
   const { beach } = useRepositoryContext();
 
-  const [beaches, setBeaches] = useState<BeachType[]>();
-  const [loading, setLoading] = useState<boolean>(true);
-  const [error, setError] = useState<unknown>(null);
-
-  const fetchData = async () => {
-    try {
-      setLoading(true);
-      const beaches = await beach.getAllBeaches(cityId);
-      setBeaches(beaches);
-    } catch (error) {
-      setError(error);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    fetchData();
-  }, [cityId]);
-
-  const filteredBeaches = useMemo(() => {
-    if (!beachName?.trim() || !beaches) {
-      return beaches;
-    }
-
-    return beaches.filter((item) =>
-      item.name.toLowerCase().includes(beachName.toLowerCase()),
-    );
-  }, [beaches, beachName]);
+  const { data, isLoading, error } = useFetchList(
+    () => beach.getAllBeaches(cityId),
+    beachName,
+    [cityId],
+  );
 
   return {
-    beaches: filteredBeaches,
+    beaches: data,
+    isLoading: isLoading,
     error: error,
-    isLoading: loading,
   };
 };

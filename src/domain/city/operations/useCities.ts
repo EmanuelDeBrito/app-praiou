@@ -1,6 +1,6 @@
 import { CityType } from "@/domain/city/city";
+import { useFetchList } from "@/hooks/useFetchList";
 import { useRepositoryContext } from "@/infra/repositories/Repository-Provider";
-import { useEffect, useMemo, useState } from "react";
 
 type Props = {
   cityName?: string;
@@ -15,39 +15,14 @@ type UseCitiesReturn = {
 export const useCities = ({ cityName }: Props): UseCitiesReturn => {
   const { city } = useRepositoryContext();
 
-  const [cities, setCities] = useState<CityType[]>();
-  const [loading, setLoading] = useState<boolean>(true);
-  const [error, setError] = useState<unknown>(null);
-
-  const fetchData = async () => {
-    try {
-      setLoading(true);
-      const cities = await city.getAllCities();
-      setCities(cities);
-    } catch (error) {
-      setError(error);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    fetchData();
-  }, []);
-
-  const filteredCities = useMemo(() => {
-    if (!cityName?.trim() || !cities) {
-      return cities;
-    }
-
-    return cities.filter((item) =>
-      item.name.toLowerCase().includes(cityName.toLowerCase()),
-    );
-  }, [cities, cityName]);
+  const { data, isLoading, error } = useFetchList(
+    () => city.getAllCities(),
+    cityName,
+  );
 
   return {
-    cities: filteredCities,
+    cities: data,
+    isLoading: isLoading,
     error: error,
-    isLoading: loading,
   };
 };
