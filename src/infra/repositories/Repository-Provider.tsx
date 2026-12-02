@@ -10,7 +10,7 @@ export const useRepositoryContext = (): Repositories => {
 
   if (!context) {
     throw new Error(
-      "O CONTEXTO precisa estar dentro de um PROVIDER para ser utilizado.",
+      "O CONTEXTO do repositório precisa estar dentro de um PROVIDER para ser utilizado.",
     );
   }
 

@@ -1,3 +1,5 @@
+import { alertFeedback } from "@/infra/feedback/alert/alertFeedback";
+import { FeedbackProvider } from "@/infra/feedback/Feedback-Provider";
 import { inMemoryRepository } from "@/infra/repositories/inMemory";
 import { RepositoryProvider } from "@/infra/repositories/Repository-Provider";
 import theme from "@/ui/theme/theme";
@@ -27,15 +29,17 @@ const RootLayout = () => {
   }
 
   return (
-    <RepositoryProvider value={inMemoryRepository}>
-      <ThemeProvider theme={theme}>
-        <Stack screenOptions={{ headerShown: false }}>
-          <Stack.Screen name="(protected)" />
-          <Stack.Screen name="sign-in" />
-        </Stack>
-        <StatusBar barStyle="dark-content" />
-      </ThemeProvider>
-    </RepositoryProvider>
+    <FeedbackProvider value={alertFeedback}>
+      <RepositoryProvider value={inMemoryRepository}>
+        <ThemeProvider theme={theme}>
+          <Stack screenOptions={{ headerShown: false }}>
+            <Stack.Screen name="(protected)" />
+            <Stack.Screen name="sign-in" />
+          </Stack>
+          <StatusBar barStyle="dark-content" />
+        </ThemeProvider>
+      </RepositoryProvider>
+    </FeedbackProvider>
   );
 };
 

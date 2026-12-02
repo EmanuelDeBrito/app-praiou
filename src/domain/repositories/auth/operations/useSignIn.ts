@@ -1,4 +1,5 @@
 import { useMutation } from "@/domain/operations/useMutation";
+import { useFeedbackContext } from "@/infra/feedback/Feedback-Provider";
 import { useRepositoryContext } from "@/infra/repositories/Repository-Provider";
 import { UserType } from "../../user/user";
 
@@ -12,6 +13,7 @@ type UseSignInReturn = {
 };
 
 export const useSignIn = (): UseSignInReturn => {
+  const { send } = useFeedbackContext();
   const { auth } = useRepositoryContext();
 
   const { mutate, isLoading, error } = useMutation<
@@ -20,8 +22,11 @@ export const useSignIn = (): UseSignInReturn => {
   >({
     mutateFn: ({ email, password }) => auth.signIn(email, password),
     onSuccess: (user) =>
-      console.log("Sucesso ao realizar o login: " + user.name),
-    onError: (error) => console.log("Erro: " + error),
+      send({
+        title: "Sucesso",
+        description: `Login realizado com sucesso: ${user.name}`,
+      }),
+    onError: (error) => send({ title: "Erro", description: `${error}` }),
   });
 
   return {
