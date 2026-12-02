@@ -23,7 +23,7 @@ export const PostItem = ({
   image,
 }: Props) => {
   const { spacing, borderRadii } = useAppTheme();
-  const { user } = useUser(userId);
+  const { user } = useUser({ userId: userId });
 
   return (
     <Box gap="s14">

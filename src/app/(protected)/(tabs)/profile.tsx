@@ -1,4 +1,4 @@
-import { usePosts } from "@/domain/repositories/post/operations/usePosts";
+import { useMyPosts } from "@/domain/repositories/post/operations/useMyPosts";
 import { useUser } from "@/domain/repositories/user/operations/useUser";
 import { Container } from "@/ui/components/Container";
 import { ProfileGallery } from "@/ui/containers/Profile-Gallery";
@@ -10,7 +10,7 @@ const ProfileScreen = () => {
   const { top } = useSafeAreaInsets();
 
   const { user } = useUser({ userId: 1 });
-  const { posts } = usePosts(1);
+  const { myPosts } = useMyPosts({ userId: 1 });
 
   if (!user) {
     return null;
@@ -24,7 +24,7 @@ const ProfileScreen = () => {
         userEmail={user.email}
       />
       <ProfileOptions user={user} />
-      <ProfileGallery label="Postagens" posts={posts} />
+      <ProfileGallery label="Postagens" posts={myPosts ?? []} />
     </Container>
   );
 };

@@ -1,4 +1,4 @@
-import { posts } from "@/data/posts";
+import { usePosts } from "@/domain/repositories/post/operations/usePosts";
 import { PostType } from "@/domain/repositories/post/post";
 import { useUser } from "@/domain/repositories/user/operations/useUser";
 import { Box } from "@/ui/components/Box";
@@ -17,14 +17,15 @@ const FeedScreen = () => {
   const { top, bottom } = useSafeAreaInsets();
   const { spacing } = useAppTheme();
 
-  const { user } = useUser(1);
+  const { user } = useUser({ userId: 1 });
+  const { posts } = usePosts();
+
+  const flatListRef = useRef(null);
+  useScrollToTop(flatListRef);
 
   if (!user) {
     return null;
   }
-
-  const flatListRef = useRef(null);
-  useScrollToTop(flatListRef);
 
   const renderItem = ({ item }: ListRenderItemInfo<PostType>) => {
     return (

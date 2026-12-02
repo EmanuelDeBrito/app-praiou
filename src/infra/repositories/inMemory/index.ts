@@ -3,6 +3,7 @@ import { InMemoryAuthRepository } from "./inMemoryAuthRepository";
 import { InMemoryBeachRepository } from "./inMemoryBeachRepository";
 import { InMemoryCityRepository } from "./inMemoryCityRepository";
 import { InMemoryEventRepository } from "./inMemoryEventRepository";
+import { InMemoryPostRepository } from "./inMemoryPostRepository";
 import { InMemoryUserRepository } from "./inMemoryUserRepository";
 
 export const inMemoryRepository: Repositories = {
@@ -11,4 +12,5 @@ export const inMemoryRepository: Repositories = {
   beach: new InMemoryBeachRepository(),
   event: new InMemoryEventRepository(),
   user: new InMemoryUserRepository(),
+  posts: new InMemoryPostRepository(),
 };

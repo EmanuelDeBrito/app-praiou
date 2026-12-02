@@ -19,9 +19,3 @@ export const usePosts = (): UsePostsReturn => {
     error: error,
   };
 };
-
-// let postsList = [...posts];
-
-//   postsList = postsList.filter((post) => post.userId === userId);
-
-//   return { posts: postsList };
