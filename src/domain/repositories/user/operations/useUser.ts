@@ -26,7 +26,3 @@ export const useUser = ({ userId }: Props): UseUserReturn => {
     error: error,
   };
 };
-
-// const user = users.find((user) => user.id === userId);
-
-//   return { user };

@@ -7,7 +7,7 @@ type Props = {
 };
 
 type UseParticipantsReturn = {
-  users?: UserType[];
+  participants?: UserType[];
   isLoading: boolean;
   error: unknown;
 };
@@ -21,16 +21,8 @@ export const useParticipants = ({ eventId }: Props): UseParticipantsReturn => {
   );
 
   return {
-    users: data,
+    participants: data,
     isLoading: isLoading,
     error: error,
   };
 };
-
-// let event = events.find((event) => event.id === eventId);
-
-//   let participantsList = users.filter((user) =>
-//     event?.participants.includes(user.id),
-//   );
-
-//   return { participantsList };

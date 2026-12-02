@@ -16,7 +16,7 @@ const ParticipantsScreen = () => {
   const { spacing } = useAppTheme();
   const { top, bottom } = useSafeAreaInsets();
 
-  const { participantsList } = useParticipants(parseInt(id as string));
+  const { participants } = useParticipants({ eventId: parseInt(id as string) });
 
   const renderItem = ({ item }: ListRenderItemInfo<UserType>) => {
     return (
@@ -37,7 +37,7 @@ const ParticipantsScreen = () => {
 
       <Animated.FlatList
         itemLayoutAnimation={FadingTransition.duration(400)}
-        data={participantsList}
+        data={participants}
         renderItem={renderItem}
         keyExtractor={(item) => item.id.toString()}
         showsVerticalScrollIndicator={false}

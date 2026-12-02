@@ -9,7 +9,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 const ProfileScreen = () => {
   const { top } = useSafeAreaInsets();
 
-  const { user } = useUser(1);
+  const { user } = useUser({ userId: 1 });
   const { posts } = usePosts(1);
 
   if (!user) {
