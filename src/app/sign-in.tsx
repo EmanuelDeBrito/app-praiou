@@ -21,7 +21,7 @@ const SignInScreen = () => {
           borderWidth: 2,
           borderColor: "#000",
           color: "#000",
-          marginBottom: 10,
+          marginBottom: 20,
         }}
         value={email}
         onChangeText={setEmail}

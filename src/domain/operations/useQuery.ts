@@ -1,6 +1,6 @@
 import { DependencyList, useEffect, useState } from "react";
 
-type UseFetchDataReturn<DataT> = {
+type UseQueryReturn<DataT> = {
   data?: DataT;
   isLoading: boolean;
   error: unknown;
@@ -9,7 +9,7 @@ type UseFetchDataReturn<DataT> = {
 export function useQuery<DataT>(
   requestFunction: () => Promise<DataT>,
   dependencies: DependencyList = [],
-): UseFetchDataReturn<DataT> {
+): UseQueryReturn<DataT> {
   const [data, setData] = useState<DataT>();
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<unknown>(null);
@@ -17,6 +17,7 @@ export function useQuery<DataT>(
   async function fetchData() {
     try {
       setIsLoading(true);
+      setError(null);
       const _data = await requestFunction();
       setData(_data);
     } catch (error) {
