@@ -34,7 +34,7 @@ export class InMemoryEventRepository implements IEventRepository {
       return item.creatorId === userId;
     });
 
-    console.log(myEventsList);
+    // console.log(myEventsList);
 
     return myEventsList;
   }
@@ -46,7 +46,7 @@ export class InMemoryEventRepository implements IEventRepository {
       return item.participants.includes(userId);
     });
 
-    console.log(myInscriptionsList);
+    // console.log(myInscriptionsList);
 
     return myInscriptionsList;
   }

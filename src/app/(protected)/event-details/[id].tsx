@@ -9,8 +9,8 @@ import { EventDetailsInfo } from "@/containers/Event-Details-Info";
 import { EventDetailsItems } from "@/containers/Event-Details-Items";
 import { EventDetailsLocation } from "@/containers/Event-Details-Location";
 import { EventDetailsOptions } from "@/containers/Event-Details-Options";
+import { useLocation } from "@/domain/beach/operations/useLocation";
 import { useEvent } from "@/domain/event/operations/useEvent";
-import { useLocation } from "@/hooks/useLocation";
 import { useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 import { Text } from "react-native";
@@ -24,8 +24,9 @@ const EventScreen = () => {
   const bottomSheetIsOpen = useSharedValue(false);
 
   const { event } = useEvent({ eventId: parseInt(id as string) });
+  const { location } = useLocation({ beachId: event?.praia });
 
-  if (!event) {
+  if (!event || !location) {
     return (
       <Container flex={1} justifyContent={"center"} alignItems={"center"}>
         <Text>Evento não encontrado</Text>
@@ -36,8 +37,6 @@ const EventScreen = () => {
   const toggleBottomSheetIsOpen = () => {
     bottomSheetIsOpen.value = !bottomSheetIsOpen.value;
   };
-
-  const { latitude, longitude } = useLocation({ beachId: event.praia });
 
   return (
     <>
@@ -77,8 +76,8 @@ const EventScreen = () => {
         )}
       </Container>
       <BottomSheetLocation
-        latitude={latitude as number}
-        longitude={longitude as number}
+        latitude={location.latitude}
+        longitude={location.longitude}
         bottomSheetIsOpen={bottomSheetIsOpen}
         toggleBottomSheetIsOpen={toggleBottomSheetIsOpen}
       />

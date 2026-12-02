@@ -28,7 +28,7 @@ export function useFetchData<DataT>(
 
   useEffect(() => {
     fetchData();
-  }, []);
+  }, [dependencies]);
 
   return {
     data: data,
