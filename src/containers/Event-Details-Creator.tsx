@@ -1,16 +1,23 @@
 import { Avatar } from "@/components/Avatar";
 import { Box } from "@/components/Box";
 import { Text } from "@/components/Text";
+import { useUser } from "@/hooks/useUser";
 
 type Props = {
-  creator: string;
+  creatorId: number;
 };
 
-export const EventDetailsCreator = ({ creator }: Props) => {
+export const EventDetailsCreator = ({ creatorId }: Props) => {
+  const { user } = useUser(creatorId);
+
+  if (!user) {
+    return null;
+  }
+
   return (
     <Box gap="s10" paddingHorizontal="s16">
       <Text variant="notFound">Criador do Evento</Text>
-      <Avatar image="" name={creator} />
+      <Avatar image={user.avatar} name={user.name} />
     </Box>
   );
 };

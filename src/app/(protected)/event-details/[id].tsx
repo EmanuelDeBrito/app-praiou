@@ -52,7 +52,7 @@ const EventScreen = () => {
         />
         <EventDetailsInfo name={event.name} description={event.description} />
         <Divider paddingHorizontal="s16" />
-        <EventDetailsCreator creator={event.creator} />
+        <EventDetailsCreator creatorId={event.creatorId} />
         <Divider paddingHorizontal="s16" />
         <EventDetailsItems
           city={event.cityName}

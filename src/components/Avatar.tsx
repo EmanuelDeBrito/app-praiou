@@ -4,7 +4,7 @@ import { Box } from "./Box";
 import { Text } from "./Text";
 
 type Props = {
-  image: number;
+  image: number | string;
   name: string;
 };
 
@@ -19,7 +19,7 @@ export const Avatar = ({ image, name }: Props) => {
           height: 40,
           borderRadius: borderRadii.rounded,
         }}
-        source={image}
+        source={typeof image === "number" ? image : { uri: image }}
         resizeMode="cover"
       />
       <Text variant="text16">{name}</Text>

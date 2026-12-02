@@ -21,7 +21,7 @@ export class InMemoryEventRepository implements IEventRepository {
       throw new Error("Evento não encontrado!");
     }
 
-    console.log(evento);
+    // console.log(evento);
 
     return evento;
   }
