@@ -1,3 +1,4 @@
+import { useSignOut } from "@/domain/repositories/auth/operations/useSignOut";
 import { UserType } from "@/domain/repositories/user/user";
 import { Box } from "@/ui/components/Box";
 import { ProfileItem } from "@/ui/components/Profile-Item";
@@ -8,6 +9,8 @@ type Props = {
 };
 
 export const ProfileOptions = ({ user }: Props) => {
+  const { signOut } = useSignOut();
+
   return (
     <Box paddingHorizontal="s16" marginVertical="s34" gap="s16">
       <ProfileItem
@@ -44,7 +47,7 @@ export const ProfileOptions = ({ user }: Props) => {
         label="Logout"
         iconName="log-out-outline"
         iconColor="error"
-        onPress={() => {}}
+        onPress={signOut}
       />
     </Box>
   );
