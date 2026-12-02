@@ -1,4 +1,4 @@
-import AsyncStorage from "@react-native-async-storage/async-storage";
+import { useStorageContext } from "@/infra/storage/Storage-Provider";
 import { router } from "expo-router";
 import {
   createContext,
@@ -26,25 +26,27 @@ const AuthContext = createContext<AuthContextState>({
 const AUTH_KEY = "user";
 
 export const AuthContextProvider = ({ children }: PropsWithChildren) => {
+  const storage = useStorageContext();
+
   const [user, setUser] = useState<UserType | null>(null);
   const [isReady, setIsReady] = useState<boolean>(false);
 
   const saveUser = async (authUser: UserType) => {
-    await AsyncStorage.setItem(AUTH_KEY, JSON.stringify(authUser));
+    await storage.setItem(AUTH_KEY, authUser);
     setUser(authUser);
     router.replace("/");
   };
 
   const removeUser = async () => {
-    await AsyncStorage.removeItem(AUTH_KEY);
+    await storage.removeItem(AUTH_KEY);
     setUser(null);
   };
 
   const getStorageUser = async () => {
     try {
-      const authUser = await AsyncStorage.getItem(AUTH_KEY);
+      const authUser = await storage.getItem<UserType>(AUTH_KEY);
       if (authUser) {
-        setUser(JSON.parse(authUser));
+        setUser(authUser);
       }
       console.log(authUser);
     } catch (error) {
