@@ -1,10 +1,15 @@
+import { useAuthContext } from "@/domain/repositories/auth/Auth-Context";
 import { Redirect, Stack } from "expo-router";
 
-const isLoggedIn: boolean = true;
-
 const ProtectedLayout = () => {
-  if (!isLoggedIn) {
-    return <Redirect href={"/sign-in"} />;
+  const { isReady, authUser } = useAuthContext();
+
+  if (!isReady) {
+    return null;
+  }
+
+  if (!authUser) {
+    return <Redirect href="/sign-in" />;
   }
 
   return (

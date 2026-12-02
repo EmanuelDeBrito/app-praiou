@@ -9,11 +9,7 @@ export const Header = () => {
   const [temperature, setTemperature] = useState<number | null>(null);
   const [weatherCode, setWeatherCode] = useState<number | null>(null);
 
-  const { user } = useUser(1);
-
-  if (!user) {
-    return null;
-  }
+  const { user } = useUser({ userId: 1 });
 
   useEffect(() => {
     async function loadWeather() {
@@ -28,6 +24,10 @@ export const Header = () => {
 
     loadWeather();
   }, []);
+
+  if (!user) {
+    return null;
+  }
 
   return (
     <Box

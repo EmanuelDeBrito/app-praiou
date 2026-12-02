@@ -29,9 +29,9 @@ export const AuthContextProvider = ({ children }: PropsWithChildren) => {
   const [user, setUser] = useState<UserType | null>(null);
   const [isReady, setIsReady] = useState<boolean>(false);
 
-  const saveUser = async () => {
-    await AsyncStorage.setItem(AUTH_KEY, JSON.stringify(user));
-    setUser(user);
+  const saveUser = async (authUser: UserType) => {
+    await AsyncStorage.setItem(AUTH_KEY, JSON.stringify(authUser));
+    setUser(authUser);
     router.replace("/");
   };
 
@@ -42,10 +42,11 @@ export const AuthContextProvider = ({ children }: PropsWithChildren) => {
 
   const getStorageUser = async () => {
     try {
-      const user = await AsyncStorage.getItem(AUTH_KEY);
-      if (user) {
-        setUser(JSON.parse(user));
+      const authUser = await AsyncStorage.getItem(AUTH_KEY);
+      if (authUser) {
+        setUser(JSON.parse(authUser));
       }
+      console.log(authUser);
     } catch (error) {
       console.log(error);
     } finally {
