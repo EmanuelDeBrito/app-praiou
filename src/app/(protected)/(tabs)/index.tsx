@@ -5,7 +5,7 @@ import { NotFound } from "@/components/Not-Found";
 import { SearchInput } from "@/components/Search-Input";
 import { Header } from "@/containers/Header";
 import { CityType } from "@/domain/city/city";
-import { useCitiesMock } from "@/domain/city/operations/useCities";
+import { useCities } from "@/domain/city/operations/useCities";
 import { useDebounce } from "@/hooks/useDebounce";
 import { useAppTheme } from "@/theme/useAppTheme";
 import { useScrollToTop } from "expo-router";
@@ -21,7 +21,7 @@ const HomeScreen = () => {
 
   const debouncedCity = useDebounce(city);
 
-  const { citiesList } = useCitiesMock({ cityName: debouncedCity });
+  const { cities } = useCities({ cityName: debouncedCity });
 
   const flatListRef = useRef(null);
   useScrollToTop(flatListRef);
@@ -44,7 +44,7 @@ const HomeScreen = () => {
         <Animated.FlatList
           ref={flatListRef}
           itemLayoutAnimation={FadingTransition.duration(400)}
-          data={citiesList}
+          data={cities}
           renderItem={renderItem}
           keyExtractor={(item) => item.id.toString()}
           showsVerticalScrollIndicator={false}

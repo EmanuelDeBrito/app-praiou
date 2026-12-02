@@ -1,7 +1,7 @@
 import { cities } from "@/data/cities";
 import { CityType } from "@/domain/city/city";
 import { useRepositoryContext } from "@/infra/repositories/Repository-Provider";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 type Props = {
   cityName?: string;
@@ -36,16 +36,18 @@ export const useCities = ({ cityName }: Props): UseCitiesReturn => {
     fetchData();
   }, []);
 
-  if (cityName) {
-    let filteredCitiesList = cities?.filter((city) => {
-      return city.name.toLowerCase().includes(cityName.toLowerCase());
-    });
+  const filteredCities = useMemo(() => {
+    if (!cityName?.trim() || !cities) {
+      return cities;
+    }
 
-    setCities(filteredCitiesList);
-  }
+    return cities.filter((item) =>
+      item.name.toLowerCase().includes(cityName.toLowerCase()),
+    );
+  }, [cities, cityName]);
 
   return {
-    cities: cities,
+    cities: filteredCities,
     error: error,
     isLoading: loading,
   };
