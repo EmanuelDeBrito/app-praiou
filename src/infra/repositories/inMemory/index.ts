@@ -1,9 +1,11 @@
 import { Repositories } from "@/domain/repositories/repositories";
+import { InMemoryAuthRepository } from "./inMemoryAuthRepository";
 import { InMemoryBeachRepository } from "./inMemoryBeachRepository";
 import { InMemoryCityRepository } from "./inMemoryCityRepository";
 import { InMemoryEventRepository } from "./inMemoryEventRepository";
 
 export const inMemoryRepository: Repositories = {
+  auth: new InMemoryAuthRepository(),
   city: new InMemoryCityRepository(),
   beach: new InMemoryBeachRepository(),
   event: new InMemoryEventRepository(),
