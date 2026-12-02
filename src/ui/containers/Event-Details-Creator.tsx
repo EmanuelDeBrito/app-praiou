@@ -1,4 +1,4 @@
-import { useUser } from "@/hooks/useUser";
+import { useUser } from "@/domain/repositories/user/operations/useUser";
 import { Avatar } from "../components/Avatar";
 import { Box } from "../components/Box";
 import { Text } from "../components/Text";

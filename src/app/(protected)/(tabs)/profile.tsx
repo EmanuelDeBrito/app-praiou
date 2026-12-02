@@ -1,5 +1,5 @@
+import { useUser } from "@/domain/repositories/user/operations/useUser";
 import { usePosts } from "@/hooks/usePosts";
-import { useUser } from "@/hooks/useUser";
 import { Container } from "@/ui/components/Container";
 import { ProfileGallery } from "@/ui/containers/Profile-Gallery";
 import { ProfileOptions } from "@/ui/containers/Profile-Options";

@@ -1,5 +1,5 @@
+import { useParticipants } from "@/domain/repositories/user/operations/useParticipants";
 import { UserType } from "@/domain/repositories/user/user";
-import { useParticipants } from "@/hooks/useParticipants";
 import { Box } from "@/ui/components/Box";
 import { Container } from "@/ui/components/Container";
 import { IconButton } from "@/ui/components/Icon-Button";

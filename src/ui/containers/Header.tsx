@@ -1,5 +1,5 @@
 import { getTemperature } from "@/api/weather";
-import { useUser } from "@/hooks/useUser";
+import { useUser } from "@/domain/repositories/user/operations/useUser";
 import { useEffect, useState } from "react";
 import { Avatar } from "../components/Avatar";
 import { Box } from "../components/Box";

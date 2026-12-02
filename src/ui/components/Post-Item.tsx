@@ -1,4 +1,4 @@
-import { useUser } from "@/hooks/useUser";
+import { useUser } from "@/domain/repositories/user/operations/useUser";
 import { useAppTheme } from "@/ui/theme/useAppTheme";
 import { Image, Pressable } from "react-native";
 import { Box } from "./Box";

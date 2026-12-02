@@ -1,6 +1,6 @@
 import { posts } from "@/data/posts";
 import { PostType } from "@/domain/repositories/post/post";
-import { useUser } from "@/hooks/useUser";
+import { useUser } from "@/domain/repositories/user/operations/useUser";
 import { Box } from "@/ui/components/Box";
 import { Container } from "@/ui/components/Container";
 import { FeedHeader } from "@/ui/components/Feed-Header";
