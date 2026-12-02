@@ -1,5 +1,7 @@
 import { useSignIn } from "@/domain/repositories/auth/operations/useSignIn";
+import { Box } from "@/ui/components/Box";
 import { Container } from "@/ui/components/Container";
+import { Input } from "@/ui/components/Input";
 import { Logo } from "@/ui/components/Logo";
 import { useAppTheme } from "@/ui/theme/useAppTheme";
 import { useState } from "react";
@@ -25,6 +27,21 @@ const SignInScreen = () => {
       }}
     >
       <Logo />
+      <Box gap="s16">
+        <Input
+          label="Email"
+          placeholder="Digite seu email"
+          value={email}
+          onChange={setEmail}
+        />
+        <Input
+          label="Senha"
+          placeholder="Digite sua senha"
+          value={password}
+          onChange={setPassword}
+          password
+        />
+      </Box>
     </Container>
   );
 };
