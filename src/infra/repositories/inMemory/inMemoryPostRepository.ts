@@ -6,7 +6,7 @@ export class InMemoryPostRepository implements IPostRepository {
   async getAllPosts(): Promise<PostType[]> {
     let postsList = [...posts];
 
-    console.log(postsList);
+    // console.log(postsList);
 
     return postsList;
   }
@@ -15,7 +15,7 @@ export class InMemoryPostRepository implements IPostRepository {
 
     postsList = postsList.filter((post) => post.userId === userId);
 
-    console.log(postsList);
+    // console.log(postsList);
 
     return postsList;
   }
