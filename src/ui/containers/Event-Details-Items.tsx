@@ -1,5 +1,5 @@
-import { Box } from "@/components/Box";
-import { EventInfoItem } from "@/components/Event-Info-Item";
+import { Box } from "@/ui/components/Box";
+import { EventInfoItem } from "@/ui/components/Event-Info-Item";
 
 type Props = {
   city: string;

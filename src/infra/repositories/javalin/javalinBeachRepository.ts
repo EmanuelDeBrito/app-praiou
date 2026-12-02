@@ -1,5 +1,5 @@
-import { BeachType } from "@/domain/beach/beach";
-import { IBeachRepository } from "@/domain/beach/IBeachRepository";
+import { BeachType } from "@/domain/repositories/beach/beach";
+import { IBeachRepository } from "@/domain/repositories/beach/IBeachRepository";
 import { javalinAdapter } from "./javalinAdapter";
 import { apiURL } from "./javalinCityRepository";
 

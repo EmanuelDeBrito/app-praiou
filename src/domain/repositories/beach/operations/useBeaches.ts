@@ -1,6 +1,6 @@
-import { BeachType } from "@/domain/beach/beach";
 import { useQueryFilter } from "@/domain/operations/useQueryFilter";
 import { useRepositoryContext } from "@/infra/repositories/Repository-Provider";
+import { BeachType } from "../beach";
 
 type Props = {
   cityId: string;

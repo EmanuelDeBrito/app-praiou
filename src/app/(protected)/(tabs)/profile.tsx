@@ -1,6 +1,6 @@
-import { Container } from "@/components/Container";
 import { usePosts } from "@/hooks/usePosts";
 import { useUser } from "@/hooks/useUser";
+import { Container } from "@/ui/components/Container";
 import { ProfileGallery } from "@/ui/containers/Profile-Gallery";
 import { ProfileOptions } from "@/ui/containers/Profile-Options";
 import { ProfileUserInfo } from "@/ui/containers/Profile-User-Info";

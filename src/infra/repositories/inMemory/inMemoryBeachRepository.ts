@@ -1,6 +1,6 @@
 import { beaches } from "@/data/beaches";
-import { BeachType } from "@/domain/beach/beach";
-import { IBeachRepository } from "@/domain/beach/IBeachRepository";
+import { BeachType } from "@/domain/repositories/beach/beach";
+import { IBeachRepository } from "@/domain/repositories/beach/IBeachRepository";
 
 export class InMemoryBeachRepository implements IBeachRepository {
   async getAllBeaches(cityId: string): Promise<BeachType[]> {

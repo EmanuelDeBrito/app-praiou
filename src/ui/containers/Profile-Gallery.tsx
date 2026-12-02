@@ -1,7 +1,7 @@
-import { Box } from "@/components/Box";
-import { GalleryItem } from "@/components/Gallery-Item";
-import { Text } from "@/components/Text";
 import { PostType } from "@/domain/repositories/post/post";
+import { Box } from "@/ui/components/Box";
+import { GalleryItem } from "@/ui/components/Gallery-Item";
+import { Text } from "@/ui/components/Text";
 import { useAppTheme } from "@/ui/theme/useAppTheme";
 import { ScrollView } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";

@@ -1,8 +1,8 @@
-import { BlackOpacity } from "@/components/Black-Opacity";
-import { Box } from "@/components/Box";
-import { IconButton } from "@/components/Icon-Button";
 import { router } from "expo-router";
 import { Alert, ImageBackground, Share } from "react-native";
+import { BlackOpacity } from "../components/Black-Opacity";
+import { Box } from "../components/Box";
+import { IconButton } from "../components/Icon-Button";
 
 type Props = {
   name: string;

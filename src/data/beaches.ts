@@ -1,4 +1,4 @@
-import { BeachType } from "@/domain/beach/beach";
+import { BeachType } from "@/domain/repositories/beach/beach";
 
 export const beaches: BeachType[] = [
   {

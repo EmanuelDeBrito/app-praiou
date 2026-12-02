@@ -1,10 +1,10 @@
-import { Box } from "@/components/Box";
-import { Container } from "@/components/Container";
-import { GalleryItem } from "@/components/Gallery-Item";
-import { IconButton } from "@/components/Icon-Button";
-import { NotFound } from "@/components/Not-Found";
 import { PostType } from "@/domain/repositories/post/post";
 import { usePosts } from "@/hooks/usePosts";
+import { Box } from "@/ui/components/Box";
+import { Container } from "@/ui/components/Container";
+import { GalleryItem } from "@/ui/components/Gallery-Item";
+import { IconButton } from "@/ui/components/Icon-Button";
+import { NotFound } from "@/ui/components/Not-Found";
 import { useAppTheme } from "@/ui/theme/useAppTheme";
 import { router, useLocalSearchParams } from "expo-router";
 import { ListRenderItemInfo, useWindowDimensions } from "react-native";

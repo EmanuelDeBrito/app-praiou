@@ -1,9 +1,9 @@
-import { Box } from "@/components/Box";
-import { Button } from "@/components/Button";
-import { Container } from "@/components/Container";
-import { Divider } from "@/components/Divider";
-import { useLocation } from "@/domain/beach/operations/useLocation";
+import { useLocation } from "@/domain/repositories/beach/operations/useLocation";
 import { useEvent } from "@/domain/repositories/event/operations/useEvent";
+import { Box } from "@/ui/components/Box";
+import { Button } from "@/ui/components/Button";
+import { Container } from "@/ui/components/Container";
+import { Divider } from "@/ui/components/Divider";
 import { BottomSheetLocation } from "@/ui/containers/Bottom-Sheet-Location";
 import { EventDetailsCreator } from "@/ui/containers/Event-Details-Creator";
 import { EventDetailsHeader } from "@/ui/containers/Event-Details-Header";

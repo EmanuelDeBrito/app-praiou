@@ -1,5 +1,5 @@
-import { BottomSheet } from "@/components/Bottom-Sheet";
-import { Box } from "@/components/Box";
+import { BottomSheet } from "@/ui/components/Bottom-Sheet";
+import { Box } from "@/ui/components/Box";
 import { useWindowDimensions } from "react-native";
 import MapView from "react-native-maps";
 import { SharedValue } from "react-native-reanimated";

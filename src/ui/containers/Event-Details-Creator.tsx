@@ -1,7 +1,7 @@
-import { Avatar } from "@/components/Avatar";
-import { Box } from "@/components/Box";
-import { Text } from "@/components/Text";
 import { useUser } from "@/hooks/useUser";
+import { Avatar } from "../components/Avatar";
+import { Box } from "../components/Box";
+import { Text } from "../components/Text";
 
 type Props = {
   creatorId: number;

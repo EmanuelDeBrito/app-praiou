@@ -1,4 +1,4 @@
-import { BeachType } from "@/domain/beach/beach";
+import { BeachType } from "@/domain/repositories/beach/beach";
 import { CityType } from "@/domain/repositories/city/city";
 import { EventPreview, EventType } from "@/domain/repositories/event/event";
 

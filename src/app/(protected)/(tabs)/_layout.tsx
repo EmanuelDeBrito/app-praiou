@@ -1,4 +1,4 @@
-import { Icon } from "@/components/Icon";
+import { Icon } from "@/ui/components/Icon";
 import { useAppTheme } from "@/ui/theme/useAppTheme";
 import { Tabs } from "expo-router";
 

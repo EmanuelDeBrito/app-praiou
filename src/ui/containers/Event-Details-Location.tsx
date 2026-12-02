@@ -1,6 +1,6 @@
-import { Box } from "@/components/Box";
-import { Text } from "@/components/Text";
-import { useLocation } from "@/domain/beach/operations/useLocation";
+import { useLocation } from "@/domain/repositories/beach/operations/useLocation";
+import { Box } from "@/ui/components/Box";
+import { Text } from "@/ui/components/Text";
 import MapView from "react-native-maps";
 
 type Props = {

@@ -1,11 +1,11 @@
-import { Box } from "@/components/Box";
-import { Container } from "@/components/Container";
-import { FeedHeader } from "@/components/Feed-Header";
-import { NotFound } from "@/components/Not-Found";
-import { PostItem } from "@/components/Post-Item";
 import { posts } from "@/data/posts";
 import { PostType } from "@/domain/repositories/post/post";
 import { useUser } from "@/hooks/useUser";
+import { Box } from "@/ui/components/Box";
+import { Container } from "@/ui/components/Container";
+import { FeedHeader } from "@/ui/components/Feed-Header";
+import { NotFound } from "@/ui/components/Not-Found";
+import { PostItem } from "@/ui/components/Post-Item";
 import { useAppTheme } from "@/ui/theme/useAppTheme";
 import { useScrollToTop } from "expo-router";
 import { useRef } from "react";

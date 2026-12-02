@@ -1,5 +1,5 @@
-import { ProfileAvatar } from "@/components/Profile-Avatar";
-import { Thumbnail } from "@/components/Thumbnail";
+import { ProfileAvatar } from "@/ui/components/Profile-Avatar";
+import { Thumbnail } from "@/ui/components/Thumbnail";
 
 type Props = {
   userAvatar: number;

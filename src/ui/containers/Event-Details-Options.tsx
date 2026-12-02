@@ -1,5 +1,5 @@
-import { Box } from "@/components/Box";
-import { EventOptionItem } from "@/components/Event-Option-Item";
+import { Box } from "@/ui/components/Box";
+import { EventOptionItem } from "@/ui/components/Event-Option-Item";
 import { useAppTheme } from "@/ui/theme/useAppTheme";
 import { router } from "expo-router";
 import { ScrollView } from "react-native";

@@ -1,4 +1,4 @@
-import { IoniconsName } from "@/components/Icon";
+import { IoniconsName } from "@/ui/components/Icon";
 
 export const getIconByWeatherCode = (code: number): IoniconsName => {
   if (code === 0 || code === 1) {

@@ -1,5 +1,5 @@
-import { Container } from "@/components/Container";
-import { Text } from "@/components/Text";
+import { Container } from "@/ui/components/Container";
+import { Text } from "@/ui/components/Text";
 
 const AddEventScreen = () => {
   return (

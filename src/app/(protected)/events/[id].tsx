@@ -1,11 +1,11 @@
-import { Box } from "@/components/Box";
-import { Card } from "@/components/Card";
-import { Container } from "@/components/Container";
-import { NotFound } from "@/components/Not-Found";
-import { SearchInput } from "@/components/Search-Input";
 import { EventPreview } from "@/domain/repositories/event/event";
 import { useEvents } from "@/domain/repositories/event/operations/useEvents";
 import { useDebounce } from "@/hooks/useDebounce";
+import { Box } from "@/ui/components/Box";
+import { Card } from "@/ui/components/Card";
+import { Container } from "@/ui/components/Container";
+import { NotFound } from "@/ui/components/Not-Found";
+import { SearchInput } from "@/ui/components/Search-Input";
 import { Header } from "@/ui/containers/Header";
 import { useAppTheme } from "@/ui/theme/useAppTheme";
 import { useLocalSearchParams } from "expo-router";
