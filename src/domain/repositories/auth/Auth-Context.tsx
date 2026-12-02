@@ -1,5 +1,5 @@
 import { useStorageContext } from "@/infra/storage/Storage-Provider";
-import { router } from "expo-router";
+import { router, SplashScreen } from "expo-router";
 import {
   createContext,
   PropsWithChildren,
@@ -8,6 +8,8 @@ import {
   useState,
 } from "react";
 import { UserType } from "../user/user";
+
+SplashScreen.preventAutoHideAsync();
 
 type AuthContextState = {
   authUser: UserType | null;
@@ -59,6 +61,12 @@ export const AuthContextProvider = ({ children }: PropsWithChildren) => {
   useEffect(() => {
     getStorageUser();
   }, []);
+
+  useEffect(() => {
+    if (isReady) {
+      SplashScreen.hide();
+    }
+  }, [isReady]);
 
   return (
     <AuthContext.Provider

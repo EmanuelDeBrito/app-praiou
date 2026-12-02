@@ -1,52 +1,31 @@
 import { useSignIn } from "@/domain/repositories/auth/operations/useSignIn";
+import { Container } from "@/ui/components/Container";
+import { Logo } from "@/ui/components/Logo";
+import { useAppTheme } from "@/ui/theme/useAppTheme";
 import { useState } from "react";
-import { Button, TextInput, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 const SignInScreen = () => {
+  const { colors } = useAppTheme();
+  const { top } = useSafeAreaInsets();
+  const { signIn } = useSignIn();
+
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-
-  const { signIn } = useSignIn();
 
   const handleOnPress = () => {
     signIn({ email, password });
   };
 
   return (
-    <View
+    <Container
       style={{
-        flex: 1,
-        justifyContent: "center",
-        alignItems: "center",
-        paddingHorizontal: 16,
+        paddingVertical: top,
+        backgroundImage: `linear-gradient(90deg, ${colors.white}, ${colors.yellow2})`,
       }}
     >
-      <TextInput
-        style={{
-          width: "100%",
-          height: 40,
-          borderWidth: 2,
-          borderColor: "#000",
-          color: "#000",
-          marginBottom: 20,
-        }}
-        value={email}
-        onChangeText={setEmail}
-      />
-      <TextInput
-        style={{
-          width: "100%",
-          height: 40,
-          borderWidth: 2,
-          borderColor: "#000",
-          color: "#000",
-          marginBottom: 20,
-        }}
-        value={password}
-        onChangeText={setPassword}
-      />
-      <Button title="Enviar" onPress={handleOnPress} />
-    </View>
+      <Logo />
+    </Container>
   );
 };
 
