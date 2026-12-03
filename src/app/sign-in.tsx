@@ -1,12 +1,10 @@
 import { useSignIn } from "@/domain/repositories/auth/operations/useSignIn";
 import { Box } from "@/ui/components/Box";
-import { Button } from "@/ui/components/Button";
 import { Container } from "@/ui/components/Container";
-import { Input } from "@/ui/components/Input";
 import { Logo } from "@/ui/components/Logo";
 import { Warning } from "@/ui/components/Warning";
+import { SignInForm } from "@/ui/containers/SignInForm/Sign-In-Form";
 import { useAppTheme } from "@/ui/theme/useAppTheme";
-import { useState } from "react";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 const SignInScreen = () => {
@@ -14,12 +12,7 @@ const SignInScreen = () => {
   const { top } = useSafeAreaInsets();
   const { signIn } = useSignIn();
 
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-
-  const handleOnPress = () => {
-    signIn({ email, password });
-  };
+  const handleOnPress = () => {};
 
   return (
     <Container
@@ -30,24 +23,7 @@ const SignInScreen = () => {
     >
       <Logo />
       <Box gap="s16">
-        <Input
-          label="Email"
-          placeholder="Digite seu email"
-          email
-          value={email}
-          onChange={setEmail}
-        />
-        <Input
-          label="Senha"
-          placeholder="Digite sua senha"
-          value={password}
-          onChange={setPassword}
-          password
-          forgotPassword
-        />
-        <Box mt="s8">
-          <Button label="Login" onPress={handleOnPress} />
-        </Box>
+        <SignInForm onSubmit={handleOnPress} />
         <Box mt="s12">
           <Warning label="Não tem uma conta?" bold="Crie uma" href="/sign-up" />
         </Box>
