@@ -20,6 +20,7 @@ const SignInScreen = () => {
         paddingVertical: top,
         backgroundImage: `linear-gradient(90deg, ${colors.white}, ${colors.yellow2})`,
       }}
+      scrollable
     >
       <Logo />
       <Box gap="s16">

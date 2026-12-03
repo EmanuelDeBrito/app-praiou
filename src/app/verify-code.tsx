@@ -27,6 +27,7 @@ const VerifyCode = () => {
         paddingVertical: top,
         backgroundImage: `linear-gradient(90deg, ${colors.white}, ${colors.yellow2})`,
       }}
+      scrollable
     >
       <Pressable onPress={router.back} style={{ marginTop: spacing.s20 }}>
         <Icon name="arrow-back" size={32} />
