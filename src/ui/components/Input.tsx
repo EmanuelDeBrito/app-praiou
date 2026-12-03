@@ -12,6 +12,7 @@ type Props = {
   value: string;
   email?: boolean;
   password?: boolean;
+  number?: boolean;
   autoCapitalize?: "none" | "sentences" | "words" | "characters";
   errorMessage?: string;
   forgotPassword?: boolean;
@@ -24,6 +25,7 @@ export const Input = ({
   value,
   email,
   password,
+  number,
   autoCapitalize = "none",
   errorMessage,
   forgotPassword,

@@ -29,7 +29,7 @@ const SignInScreen = () => {
       }}
     >
       <Logo />
-      <Box gap="s16" style={{ marginTop: -20 }}>
+      <Box gap="s16">
         <Input
           label="Email"
           placeholder="Digite seu email"
@@ -45,7 +45,7 @@ const SignInScreen = () => {
           password
           forgotPassword
         />
-        <Box mt="s14">
+        <Box mt="s8">
           <Button label="Login" onPress={handleOnPress} />
         </Box>
         <Box mt="s12">

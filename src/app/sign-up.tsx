@@ -60,7 +60,7 @@ const SignUpScreen = () => {
         <Box mt="s14">
           <Button label="Criar Conta" onPress={handleOnPress} />
         </Box>
-        <Box mt="s12" style={{ marginBottom: bottom }}>
+        <Box mt="s8" style={{ marginBottom: bottom }}>
           <Warning
             label="Já tem uma conta?"
             bold="Faça login"
