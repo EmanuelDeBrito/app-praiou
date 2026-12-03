@@ -6,15 +6,12 @@ import { Text } from "@/ui/components/Text";
 import { SendEmailForm } from "@/ui/containers/SendEmailForm/Send-Email-Form";
 import { useAppTheme } from "@/ui/theme/useAppTheme";
 import { router } from "expo-router";
-import { useState } from "react";
 import { Pressable } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 const SendEmail = () => {
   const { colors, spacing } = useAppTheme();
   const { top } = useSafeAreaInsets();
-
-  const [email, setEmail] = useState("");
 
   const handleOnPress = () => {};
 

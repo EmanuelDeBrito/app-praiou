@@ -15,7 +15,7 @@ export const SendEmailForm = ({ onSubmit }: Props) => {
   });
 
   return (
-    <Box>
+    <Box gap="s4">
       <Controller
         control={control}
         name="email"
