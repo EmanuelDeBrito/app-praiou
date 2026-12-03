@@ -1,8 +1,10 @@
-import { z } from "zod";
+import z from "zod";
 
 export const signInSchema = z.object({
-  email: z.string({ message: "Email obrigatório" }).email("Email inválido"),
+  email: z.string({ message: "Campo obrigatório" }).email("Email inválido"),
   password: z
-    .string({ message: "Senha obrigatória" })
+    .string({ message: "Campo obrigatório" })
     .min(6, "Senha mínimo 6 caracteres"),
 });
+
+export type SignInFormData = z.infer<typeof signInSchema>;
