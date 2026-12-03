@@ -1,50 +1,79 @@
 import { Box } from "@/ui/components/Box";
 import { Button } from "@/ui/components/Button";
 import { Input } from "@/ui/components/Input";
-import { useState } from "react";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { Controller, useForm } from "react-hook-form";
+import { SignUpFormData, signUpSchema } from "./signUpSchema";
 
 type Props = {
-  onSubmit: () => void;
+  onSubmit: (data: SignUpFormData) => void;
 };
 
 export const SignUpForm = ({ onSubmit }: Props) => {
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [confirmPassword, setConfirmPassword] = useState("");
+  const { control, handleSubmit } = useForm<SignUpFormData>({
+    resolver: zodResolver(signUpSchema),
+  });
 
   return (
-    <Box>
-      <Input
-        label="Nome"
-        placeholder="Digite seu nome"
-        autoCapitalize="words"
-        value={name}
-        onChange={setName}
+    <Box gap="s4">
+      <Controller
+        control={control}
+        name="name"
+        render={({ field, fieldState }) => (
+          <Input
+            label="Nome"
+            placeholder="Digite seu nome"
+            autoCapitalize="words"
+            value={field.value}
+            onChange={field.onChange}
+            errorMessage={fieldState.error?.message}
+          />
+        )}
       />
-      <Input
-        label="Email"
-        placeholder="Digite seu email"
-        email
-        value={email}
-        onChange={setEmail}
+      <Controller
+        control={control}
+        name="email"
+        render={({ field, fieldState }) => (
+          <Input
+            label="Email"
+            placeholder="Digite seu email"
+            email
+            value={field.value}
+            onChange={field.onChange}
+            errorMessage={fieldState.error?.message}
+          />
+        )}
       />
-      <Input
-        label="Senha"
-        placeholder="Digite sua senha"
-        value={password}
-        onChange={setPassword}
-        password
+      <Controller
+        control={control}
+        name="password"
+        render={({ field, fieldState }) => (
+          <Input
+            label="Senha"
+            placeholder="Digite sua senha"
+            password
+            value={field.value}
+            onChange={field.onChange}
+            errorMessage={fieldState.error?.message}
+          />
+        )}
       />
-      <Input
-        label="Confirmar Senha"
-        placeholder="Digite sua senha novamente"
-        value={confirmPassword}
-        onChange={setConfirmPassword}
-        password
+      <Controller
+        control={control}
+        name="confirmPassword"
+        render={({ field, fieldState }) => (
+          <Input
+            label="Confirmar Senha"
+            placeholder="Digite sua senha novamente"
+            password
+            value={field.value}
+            onChange={field.onChange}
+            errorMessage={fieldState.error?.message}
+          />
+        )}
       />
       <Box mt="s14">
-        <Button label="Criar Conta" onPress={onSubmit} />
+        <Button label="Criar Conta" onPress={handleSubmit(onSubmit)} />
       </Box>
     </Box>
   );
