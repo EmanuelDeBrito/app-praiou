@@ -2,8 +2,10 @@ import z from "zod";
 
 export const signUpSchema = z
   .object({
-    name: z.string().min(1, { message: "Campo obrigatório" }),
-    email: z.string().email({ message: "Email inválido" }),
+    name: z.string({ message: "Campo obrigatório" }).min(3),
+    email: z
+      .string({ message: "Campo obrigatório" })
+      .email({ message: "Email inválido" }),
     password: z
       .string({ message: "Campo obrigatório" })
       .min(6, "Senha mínimo 6 caracteres"),

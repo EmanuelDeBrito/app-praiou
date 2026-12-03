@@ -72,7 +72,7 @@ export const SignUpForm = ({ onSubmit }: Props) => {
           />
         )}
       />
-      <Box mt="s14">
+      <Box mt="s8">
         <Button label="Criar Conta" onPress={handleSubmit(onSubmit)} />
       </Box>
     </Box>
