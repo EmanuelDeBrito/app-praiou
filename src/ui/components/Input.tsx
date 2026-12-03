@@ -11,6 +11,7 @@ type Props = {
   value: string;
   email?: boolean;
   password?: boolean;
+  autoCapitalize?: "none" | "sentences" | "words" | "characters";
   errorMessage?: string;
   forgotPassword?: boolean;
   onChange: (text: string) => void;
@@ -22,6 +23,7 @@ export const Input = ({
   value,
   email,
   password,
+  autoCapitalize = "none",
   errorMessage,
   forgotPassword,
   onChange,
@@ -62,6 +64,7 @@ export const Input = ({
           placeholderTextColor={opacity.placeholder}
           value={value}
           keyboardType={email ? "email-address" : "default"}
+          autoCapitalize={autoCapitalize}
           secureTextEntry={showPassword ? false : password}
           onFocus={() => setIsFocused(true)}
           onBlur={() => setIsFocused(false)}
