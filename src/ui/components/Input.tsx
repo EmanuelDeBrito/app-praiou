@@ -1,3 +1,4 @@
+import { Link } from "expo-router";
 import { useState } from "react";
 import { Pressable, TextInput } from "react-native";
 import { useAppTheme } from "../theme/useAppTheme";
@@ -95,7 +96,11 @@ export const Input = ({
             {errorMessage}
           </Text>
         )}
-        {forgotPassword && <Text variant="underline14">Esqueceu a senha?</Text>}
+        {forgotPassword && (
+          <Link href="/send-email" asChild>
+            <Text variant="underline14">Esqueceu a senha?</Text>
+          </Link>
+        )}
       </Box>
     </Box>
   );
