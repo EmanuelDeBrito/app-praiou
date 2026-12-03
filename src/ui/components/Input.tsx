@@ -1,13 +1,15 @@
 import { useState } from "react";
-import { TextInput } from "react-native";
+import { Pressable, TextInput } from "react-native";
 import { useAppTheme } from "../theme/useAppTheme";
 import { Box } from "./Box";
+import { Icon } from "./Icon";
 import { Text } from "./Text";
 
 type Props = {
   label: string;
   placeholder: string;
   value: string;
+  email?: boolean;
   password?: boolean;
   errorMessage?: string;
   forgotPassword?: boolean;
@@ -18,14 +20,16 @@ export const Input = ({
   label,
   placeholder,
   value,
+  email,
   password,
   errorMessage,
   forgotPassword,
   onChange,
 }: Props) => {
-  const { colors, textVariants, opacity } = useAppTheme();
+  const { colors, spacing, textVariants, opacity } = useAppTheme();
 
   const [isFocused, setIsFocused] = useState<boolean>(false);
+  const [showPassword, setShowPassword] = useState<boolean>(false);
 
   const borderColor = errorMessage
     ? colors.error
@@ -37,9 +41,11 @@ export const Input = ({
     <Box gap="s6">
       <Text variant="bold20">{label}</Text>
       <Box
+        flexDirection="row"
+        alignItems="center"
         width={"100%"}
         height={50}
-        paddingHorizontal="s10"
+        paddingHorizontal="s14"
         backgroundColor="white"
         borderWidth={1}
         borderRadius="b5"
@@ -48,17 +54,30 @@ export const Input = ({
         <TextInput
           style={{
             flexShrink: 1,
+            flex: 1,
             height: "100%",
             ...textVariants.text16,
           }}
           placeholder={placeholder}
           placeholderTextColor={opacity.placeholder}
           value={value}
-          secureTextEntry={password}
+          keyboardType={email ? "email-address" : "default"}
+          secureTextEntry={showPassword ? false : password}
           onFocus={() => setIsFocused(true)}
           onBlur={() => setIsFocused(false)}
           onChangeText={onChange}
         />
+        {password && (
+          <Pressable
+            style={{ marginLeft: spacing.s6 }}
+            onPress={() => setShowPassword(!showPassword)}
+          >
+            <Icon
+              name={showPassword ? "eye-off-outline" : "eye-outline"}
+              size={24}
+            />
+          </Pressable>
+        )}
       </Box>
       <Box
         flexDirection="row"

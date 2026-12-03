@@ -32,6 +32,7 @@ const SignInScreen = () => {
         <Input
           label="Email"
           placeholder="Digite seu email"
+          email
           value={email}
           onChange={setEmail}
         />
@@ -42,7 +43,6 @@ const SignInScreen = () => {
           onChange={setPassword}
           password
           forgotPassword
-          errorMessage={""}
         />
         <Box mt="s14">
           <Button label="Login" onPress={handleOnPress} />
