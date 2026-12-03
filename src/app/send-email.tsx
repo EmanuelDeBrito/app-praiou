@@ -1,10 +1,9 @@
 import { Box } from "@/ui/components/Box";
-import { Button } from "@/ui/components/Button";
 import { Container } from "@/ui/components/Container";
 import { Icon } from "@/ui/components/Icon";
-import { Input } from "@/ui/components/Input";
 import { Logo } from "@/ui/components/Logo";
 import { Text } from "@/ui/components/Text";
+import { SendEmailForm } from "@/ui/containers/SendEmailForm/Send-Email-Form";
 import { useAppTheme } from "@/ui/theme/useAppTheme";
 import { router } from "expo-router";
 import { useState } from "react";
@@ -17,9 +16,7 @@ const SendEmail = () => {
 
   const [email, setEmail] = useState("");
 
-  const handleOnPress = () => {
-    router.navigate("/verify-code");
-  };
+  const handleOnPress = () => {};
 
   return (
     <Container
@@ -35,16 +32,7 @@ const SendEmail = () => {
       <Logo />
       <Box gap="s16">
         <Text variant="title40">Redefinir Senha</Text>
-        <Input
-          label="Email"
-          placeholder="Digite seu email"
-          email
-          value={email}
-          onChange={setEmail}
-        />
-        <Box mt="s8">
-          <Button label="Enviar Código" onPress={handleOnPress} />
-        </Box>
+        <SendEmailForm onSubmit={handleOnPress} />
       </Box>
     </Container>
   );
