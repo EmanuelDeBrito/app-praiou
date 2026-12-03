@@ -1,4 +1,4 @@
-import { usePosts } from "@/domain/repositories/post/operations/usePosts";
+import { useMyPosts } from "@/domain/repositories/post/operations/useMyPosts";
 import { PostType } from "@/domain/repositories/post/post";
 import { Box } from "@/ui/components/Box";
 import { Container } from "@/ui/components/Container";
@@ -17,7 +17,7 @@ const GalleryScreen = () => {
   const { top, bottom } = useSafeAreaInsets();
   const { width } = useWindowDimensions();
 
-  const { posts } = usePosts(parseInt(id as string));
+  const { myPosts } = useMyPosts({ userId: parseInt(id as string) });
 
   const HORIZONTAL_PADDING = spacing.s16;
   const GAP = spacing.s16;
@@ -37,7 +37,7 @@ const GalleryScreen = () => {
 
       <Animated.FlatList
         itemLayoutAnimation={FadingTransition.duration(400)}
-        data={posts}
+        data={myPosts}
         renderItem={renderItem}
         keyExtractor={(item) => item.id.toString()}
         numColumns={2}

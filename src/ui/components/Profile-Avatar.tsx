@@ -4,7 +4,7 @@ import { Box } from "./Box";
 import { Text } from "./Text";
 
 type Props = {
-  avatar: number;
+  avatar: number | string;
   name: string;
   email: string;
 };
@@ -16,7 +16,7 @@ export const ProfileAvatar = ({ avatar, name, email }: Props) => {
     <Box alignItems={"center"} gap="s14" style={{ marginTop: -80 }}>
       <Image
         style={{ width: 160, height: 160, borderRadius: borderRadii.rounded }}
-        source={avatar}
+        source={typeof avatar === "number" ? avatar : { uri: avatar }}
         resizeMode="cover"
       />
 

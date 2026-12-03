@@ -2,7 +2,7 @@ import { useAppTheme } from "@/ui/theme/useAppTheme";
 import { Image, ImageStyle } from "react-native";
 
 type Props = {
-  image: number;
+  image: number | string;
   width?: ImageStyle["width"];
   height?: ImageStyle["height"];
 };
@@ -12,7 +12,7 @@ export const GalleryItem = ({ image, width = 120, height = 120 }: Props) => {
 
   return (
     <Image
-      source={image}
+      source={typeof image === "number" ? image : { uri: image }}
       style={{
         width: width,
         height: height,

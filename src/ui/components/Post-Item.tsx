@@ -11,7 +11,7 @@ type Props = {
   beach: string;
   time: string;
   description: string;
-  image: number;
+  image: number | string;
 };
 
 export const PostItem = ({
@@ -29,7 +29,11 @@ export const PostItem = ({
     <Box gap="s14">
       <Box flexDirection={"row"} alignItems={"center"} gap="s10">
         <Image
-          source={user?.avatar}
+          source={
+            typeof user?.avatar === "number"
+              ? user?.avatar
+              : { uri: user?.avatar }
+          }
           style={{
             width: 50,
             height: 50,
@@ -48,7 +52,7 @@ export const PostItem = ({
       <Text variant="description">{description}</Text>
 
       <Image
-        source={image}
+        source={typeof image === "number" ? image : { uri: image }}
         style={{
           width: "100%",
           height: 220,

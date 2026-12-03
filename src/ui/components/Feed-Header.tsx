@@ -5,7 +5,7 @@ import { Text } from "./Text";
 
 type Props = {
   label: string;
-  image: number;
+  image: number | string;
   onPress: () => void;
 };
 
@@ -28,7 +28,7 @@ export const FeedHeader = ({ label, image, onPress }: Props) => {
         paddingHorizontal="s16"
       >
         <Image
-          source={image}
+          source={typeof image === "number" ? image : { uri: image }}
           style={{ width: 50, height: 50, borderRadius: borderRadii.rounded }}
           resizeMode="cover"
         />

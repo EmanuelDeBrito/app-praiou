@@ -6,7 +6,7 @@ import { Text } from "./Text";
 
 type Props = {
   id: number;
-  avatar: number;
+  avatar: number | string;
   name: string;
   email: string;
 };
@@ -24,7 +24,7 @@ export const UserItem = ({ id, name, email, avatar }: Props) => {
     >
       <Box flexDirection={"row"} alignItems={"center"} gap="s10">
         <Image
-          source={avatar}
+          source={typeof avatar === "number" ? avatar : { uri: avatar }}
           style={{
             width: 60,
             height: 60,
