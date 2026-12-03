@@ -91,11 +91,11 @@ export const Input = ({
         width="100%"
       >
         {errorMessage && (
-          <Text variant="text15" color="error">
+          <Text variant="text15" color="error" paddingLeft="s2">
             {errorMessage}
           </Text>
         )}
-        {forgotPassword && <Text variant="text14">Esqueceu a senha?</Text>}
+        {forgotPassword && <Text variant="underline14">Esqueceu a senha?</Text>}
       </Box>
     </Box>
   );

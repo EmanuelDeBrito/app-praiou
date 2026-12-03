@@ -4,6 +4,7 @@ import { Button } from "@/ui/components/Button";
 import { Container } from "@/ui/components/Container";
 import { Input } from "@/ui/components/Input";
 import { Logo } from "@/ui/components/Logo";
+import { Warning } from "@/ui/components/Warning";
 import { useAppTheme } from "@/ui/theme/useAppTheme";
 import { useState } from "react";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -46,6 +47,9 @@ const SignInScreen = () => {
         />
         <Box mt="s14">
           <Button label="Login" onPress={handleOnPress} />
+        </Box>
+        <Box mt="s12">
+          <Warning label="Não tem uma conta?" bold="Crie uma" />
         </Box>
       </Box>
     </Container>

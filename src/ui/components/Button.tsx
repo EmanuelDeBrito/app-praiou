@@ -1,4 +1,4 @@
-import { Pressable } from "react-native";
+import { TouchableOpacity } from "react-native";
 import { Box } from "./Box";
 import { Text } from "./Text";
 
@@ -9,7 +9,7 @@ type Props = {
 
 export const Button = ({ label, onPress }: Props) => {
   return (
-    <Pressable onPress={onPress}>
+    <TouchableOpacity onPress={onPress}>
       <Box
         justifyContent={"center"}
         alignItems={"center"}
@@ -20,6 +20,6 @@ export const Button = ({ label, onPress }: Props) => {
       >
         <Text variant="bold25">{label}</Text>
       </Box>
-    </Pressable>
+    </TouchableOpacity>
   );
 };
