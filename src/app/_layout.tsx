@@ -40,6 +40,7 @@ const RootLayout = () => {
               <Stack screenOptions={{ headerShown: false }}>
                 <Stack.Screen name="(protected)" />
                 <Stack.Screen name="sign-in" />
+                <Stack.Screen name="sign-up" />
               </Stack>
               <StatusBar barStyle="dark-content" />
             </ThemeProvider>
