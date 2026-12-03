@@ -42,6 +42,8 @@ const RootLayout = () => {
                 <Stack.Screen name="sign-in" />
                 <Stack.Screen name="sign-up" />
                 <Stack.Screen name="send-email" />
+                <Stack.Screen name="verify-code" />
+                <Stack.Screen name="reset-password" />
               </Stack>
               <StatusBar barStyle="dark-content" />
             </ThemeProvider>

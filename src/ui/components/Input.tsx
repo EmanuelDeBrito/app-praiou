@@ -66,7 +66,9 @@ export const Input = ({
           placeholder={placeholder}
           placeholderTextColor={opacity.placeholder}
           value={value}
-          keyboardType={email ? "email-address" : "default"}
+          keyboardType={
+            email ? "email-address" : number ? "numeric" : "default"
+          }
           autoCapitalize={autoCapitalize}
           secureTextEntry={showPassword ? false : password}
           onFocus={() => setIsFocused(true)}
